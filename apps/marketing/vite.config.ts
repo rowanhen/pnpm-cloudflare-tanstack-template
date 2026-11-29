@@ -5,11 +5,14 @@ import { nitro } from 'nitro/vite'
 import { defineConfig, loadEnv } from 'vite'
 
 import { discoveryAssets } from './discovery-assets.ts'
+import { publishOgImages } from '../../packages/shared/og/render.tsx'
+import { APP_NAME } from '@workspace/shared/project'
+import { marketingImages } from './src/lib/og-images.ts'
 
-export default defineConfig(({ mode }) => {
-	const assets = discoveryAssets(
-		loadEnv(mode, process.cwd(), 'VITE_').VITE_SITE_URL ?? 'http://localhost:3000',
-	)
+export default defineConfig(async ({ mode }) => {
+	const env = loadEnv(mode, process.cwd(), 'VITE_')
+	await publishOgImages(marketingImages(env.VITE_SITE_NAME ?? APP_NAME), 'public')
+	const assets = discoveryAssets(env.VITE_SITE_URL ?? 'http://localhost:3000')
 	return {
 		server: { port: 3000 },
 		resolve: { tsconfigPaths: true },
