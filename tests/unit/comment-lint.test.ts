@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, copyFile, rm, symlink, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { z } from 'zod'
 import { describe, onTestFinished, test } from 'vitest'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -57,21 +58,42 @@ describe('comment lint', () => {
 		commit(29)
 		await writeFile(path, '// TODO: working tree\n' + recent)
 		await writeFile(join(cwd, 'new.ts'), '// TODO: untracked\n')
-		const paths = ['example.ts', 'new.ts', 'generated/example.ts']
-		const warnings = execFileSync(
-			process.execPath,
-			[join(root, 'node_modules/oxlint/bin/oxlint'), '--format', 'unix', ...paths],
-			{ cwd, encoding: 'utf8' },
-		)
-		assert.equal(warnings.match(/Does the code already explain this/g)?.length, 5)
-		const lint = () =>
-			spawnSync(process.execPath, [join(root, 'lint/rules/no-stale-todo.ts'), ...paths], {
-				cwd,
-				encoding: 'utf8',
-			})
+		const lint = (paths = ['example.ts', 'new.ts', 'generated/example.ts']) =>
+			spawnSync(
+				process.execPath,
+				[join(root, 'node_modules/oxlint/bin/oxlint'), '--format', 'json', ...paths],
+				{ cwd, encoding: 'utf8' },
+			)
 		const stale = lint()
 		assert.equal(stale.status, 1, stale.stdout + stale.stderr)
-		assert.match(stale.stderr.trim(), /^example\.ts:3: error project\/no-stale-todo: [^\n]+$/)
+		const diagnostics = z
+			.array(
+				z.object({
+					code: z.string(),
+					severity: z.string(),
+					labels: z.array(z.object({ span: z.object({ line: z.number() }) })),
+				}),
+			)
+			.safeParse(JSON.parse(stale.stdout).diagnostics)
+		assert.ok(diagnostics.success, stale.stdout + stale.stderr)
+		assert.deepEqual(
+			diagnostics.data
+				.filter((item) => item.severity === 'error')
+				.map((item) => [item.code, item.labels[0].span.line]),
+			[['project(no-stale-todo)', 3]],
+			stale.stdout + stale.stderr,
+		)
+		assert.equal(
+			diagnostics.data.filter(
+				(item) => item.code === 'project(prevent-code-comments)' && item.severity === 'warning',
+			).length,
+			5,
+		)
+		await writeFile(path, '/* oxlint-disable project/prevent-code-comments */\n' + recent)
+		const onlyStale = lint(['example.ts'])
+		assert.equal(onlyStale.status, 1, onlyStale.stdout + onlyStale.stderr)
+		assert.match(onlyStale.stdout, /project\(no-stale-todo\)/)
+		assert.doesNotMatch(onlyStale.stdout, /project\(prevent-code-comments\)/)
 
 		await writeFile(
 			path,
