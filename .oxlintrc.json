@@ -8,6 +8,7 @@
 	},
 	"rules": {
 		"project/prevent-code-comments": "warn",
+		"project/no-stale-todo": "error",
 		"project/require-test-name": "off",
 		"project/require-test-suite": "off",
 		"project/require-feature-test-location": "error",
@@ -62,7 +63,8 @@
 		{
 			"files": ["**/generated/**"],
 			"rules": {
-				"project/prevent-code-comments": "off"
+				"project/prevent-code-comments": "off",
+				"project/no-stale-todo": "off"
 			}
 		},
 		{
