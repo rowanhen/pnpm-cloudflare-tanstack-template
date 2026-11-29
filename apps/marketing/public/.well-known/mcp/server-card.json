@@ -1,0 +1,13 @@
+{
+	"serverInfo": {
+		"name": "io.github.rowanhen/starter-api-guide",
+		"version": "1.0.0"
+	},
+	"transport": {
+		"type": "streamable-http",
+		"endpoint": "/mcp"
+	},
+	"capabilities": {
+		"resources": {}
+	}
+}

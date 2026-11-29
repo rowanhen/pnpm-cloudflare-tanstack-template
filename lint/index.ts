@@ -6,9 +6,12 @@ import { requireFeatureTestLocation } from './rules/require-feature-test-locatio
 import { noCrossFeatureTestImports } from './rules/no-cross-feature-test-imports.ts'
 import { requireModuleTestLocation } from './rules/require-module-test-location.ts'
 
+import { requireHomepageLinkHeader } from './rules/require-homepage-link-header.ts'
+
 export default definePlugin({
 	meta: { name: 'project' },
 	rules: {
+		'require-homepage-link-header': requireHomepageLinkHeader,
 		'prevent-code-comments': preventCodeComments,
 		'require-test-name': requireTestName,
 		'require-test-suite': requireTestSuite,

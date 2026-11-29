@@ -1,0 +1,9 @@
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+/.well-known/ai-catalog.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+/api-guide.md
+  Content-Type: text/markdown; charset=utf-8
+/.well-known/agent-skills/*/SKILL.md
+  Content-Type: text/markdown; charset=utf-8

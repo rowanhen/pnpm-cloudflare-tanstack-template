@@ -1,0 +1,19 @@
+{
+	"specVersion": "0.9",
+	"host": {
+		"displayName": "Cloudflare Starter",
+		"documentationUrl": "https://pnpm-cloudflare-tanstack-template-marketing.pages.dev/api-guide.md"
+	},
+	"entries": [
+		{
+			"identifier": "urn:air:pnpm-cloudflare-tanstack-template-marketing.pages.dev:api-guide",
+			"displayName": "API guide MCP server",
+			"type": "application/mcp-server-card+json",
+			"url": "https://pnpm-cloudflare-tanstack-template-marketing.pages.dev/mcp/server-card",
+			"representativeQueries": [
+				"Where can I read the API contract?",
+				"Which operations does the starter provide?"
+			]
+		}
+	]
+}

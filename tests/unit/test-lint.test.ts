@@ -9,7 +9,7 @@ import { describe, test, onTestFinished } from 'vitest'
 const root = fileURLToPath(new URL('../..', import.meta.url))
 
 describe('test lint rules', () => {
-	test('when test cases are linted, only named cases inside suites pass', async () => {
+	test('when configured paths are linted, their scoped rules apply', async () => {
 		const directory = await mkdtemp(join(tmpdir(), 'test-lint-'))
 		onTestFinished(() => rm(directory, { recursive: true, force: true }))
 		await writeFile(join(directory, '.oxlintrc.json'), await readFile(join(root, '.oxlintrc.json')))
@@ -54,6 +54,21 @@ describe('test lint rules', () => {
 				path: 'tests/browser/valid.spec.ts',
 				source:
 					"import { test } from '@playwright/test'; test.describe('suite', () => test('when ready, works', () => {}))",
+				rule: undefined,
+			},
+			{
+				path: 'apps/marketing/src/routes/$locale/index.tsx',
+				source: `const unused = { Link: '</.well-known/api-catalog>; rel="api-catalog"' }; export const Route = createFileRoute('/$locale/')({ head: () => unused })`,
+				rule: 'project(require-homepage-link-header)',
+			},
+			{
+				path: 'apps/marketing/src/routes/$locale/index.tsx',
+				source: `export const Route = createFileRoute('/$locale/')({ headers: () => ({ Link: '</wrong>; rel="api-catalog"' }) })`,
+				rule: 'project(require-homepage-link-header)',
+			},
+			{
+				path: 'apps/marketing/src/routes/$locale/index.tsx',
+				source: `export const Route = createFileRoute('/$locale/')({ headers: () => ({ Link: '</.well-known/api-catalog>; rel="api-catalog"' }) })`,
 				rule: undefined,
 			},
 		] as const

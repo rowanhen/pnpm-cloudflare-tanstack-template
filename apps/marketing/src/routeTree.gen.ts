@@ -14,12 +14,16 @@ import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as ErrorRouteImport } from './routes/error'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as OpenapiDotjsonRouteImport } from './routes/openapi[.]json'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as LocaleIndexRouteImport } from './routes/$locale/index'
 import { Route as LocaleIndexDotmdRouteImport } from './routes/$locale/index[.]md'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiStorefrontRouteImport } from './routes/api/storefront'
 import { Route as ApiWaitlistRouteImport } from './routes/api/waitlist'
+import { Route as McpServerCardRouteImport } from './routes/mcp_.server-card'
 import { Route as LocaleCheckoutIndexRouteImport } from './routes/$locale/checkout/index'
 import { Route as LocaleCheckoutCompleteRouteImport } from './routes/$locale/checkout/complete'
 import { Route as LocalePrivacyIndexRouteImport } from './routes/$locale/privacy/index'
@@ -53,6 +57,16 @@ const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpenapiDotjsonRoute = OpenapiDotjsonRouteImport.update({
+  id: '/openapi.json',
+  path: '/openapi.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
@@ -73,6 +87,11 @@ const LocaleIndexDotmdRoute = LocaleIndexDotmdRouteImport.update({
   path: '/index.md',
   getParentRoute: () => LocaleRouteRoute,
 } as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStorefrontRoute = ApiStorefrontRouteImport.update({
   id: '/api/storefront',
   path: '/api/storefront',
@@ -81,6 +100,11 @@ const ApiStorefrontRoute = ApiStorefrontRouteImport.update({
 const ApiWaitlistRoute = ApiWaitlistRouteImport.update({
   id: '/api/waitlist',
   path: '/api/waitlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpServerCardRoute = McpServerCardRouteImport.update({
+  id: '/mcp_/server-card',
+  path: '/mcp/server-card',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleCheckoutIndexRoute = LocaleCheckoutIndexRouteImport.update({
@@ -126,11 +150,15 @@ export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/error': typeof ErrorRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/index.md': typeof LocaleIndexDotmdRoute
+  '/api/health': typeof ApiHealthRoute
   '/api/storefront': typeof ApiStorefrontRouteWithChildren
   '/api/waitlist': typeof ApiWaitlistRoute
+  '/mcp/server-card': typeof McpServerCardRoute
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
@@ -145,11 +173,15 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/error': typeof ErrorRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/index.md': typeof LocaleIndexDotmdRoute
+  '/api/health': typeof ApiHealthRoute
   '/api/storefront': typeof ApiStorefrontRouteWithChildren
   '/api/waitlist': typeof ApiWaitlistRoute
+  '/mcp/server-card': typeof McpServerCardRoute
   '/$locale': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
@@ -166,11 +198,15 @@ export interface FileRoutesById {
   '/404': typeof R404Route
   '/error': typeof ErrorRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mcp': typeof McpRoute
+  '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/$locale/index.md': typeof LocaleIndexDotmdRoute
+  '/api/health': typeof ApiHealthRoute
   '/api/storefront': typeof ApiStorefrontRouteWithChildren
   '/api/waitlist': typeof ApiWaitlistRoute
+  '/mcp_/server-card': typeof McpServerCardRoute
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
@@ -188,11 +224,15 @@ export interface FileRouteTypes {
     | '/404'
     | '/error'
     | '/llms.txt'
+    | '/mcp'
+    | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$locale/index.md'
+    | '/api/health'
     | '/api/storefront'
     | '/api/waitlist'
+    | '/mcp/server-card'
     | '/$locale/'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
@@ -207,11 +247,15 @@ export interface FileRouteTypes {
     | '/404'
     | '/error'
     | '/llms.txt'
+    | '/mcp'
+    | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$locale/index.md'
+    | '/api/health'
     | '/api/storefront'
     | '/api/waitlist'
+    | '/mcp/server-card'
     | '/$locale'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
@@ -227,11 +271,15 @@ export interface FileRouteTypes {
     | '/404'
     | '/error'
     | '/llms.txt'
+    | '/mcp'
+    | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/$locale/index.md'
+    | '/api/health'
     | '/api/storefront'
     | '/api/waitlist'
+    | '/mcp_/server-card'
     | '/$locale/'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
@@ -248,10 +296,14 @@ export interface RootRouteChildren {
   R404Route: typeof R404Route
   ErrorRoute: typeof ErrorRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  McpRoute: typeof McpRoute
+  OpenapiDotjsonRoute: typeof OpenapiDotjsonRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiHealthRoute: typeof ApiHealthRoute
   ApiStorefrontRoute: typeof ApiStorefrontRouteWithChildren
   ApiWaitlistRoute: typeof ApiWaitlistRoute
+  McpServerCardRoute: typeof McpServerCardRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -291,6 +343,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/openapi.json': {
+      id: '/openapi.json'
+      path: '/openapi.json'
+      fullPath: '/openapi.json'
+      preLoaderRoute: typeof OpenapiDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
       id: '/robots.txt'
       path: '/robots.txt'
@@ -319,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleIndexDotmdRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/storefront': {
       id: '/api/storefront'
       path: '/api/storefront'
@@ -331,6 +404,13 @@ declare module '@tanstack/react-router' {
       path: '/api/waitlist'
       fullPath: '/api/waitlist'
       preLoaderRoute: typeof ApiWaitlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp_/server-card': {
+      id: '/mcp_/server-card'
+      path: '/mcp/server-card'
+      fullPath: '/mcp/server-card'
+      preLoaderRoute: typeof McpServerCardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/checkout/': {
@@ -429,10 +509,14 @@ const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   ErrorRoute: ErrorRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  McpRoute: McpRoute,
+  OpenapiDotjsonRoute: OpenapiDotjsonRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiHealthRoute: ApiHealthRoute,
   ApiStorefrontRoute: ApiStorefrontRouteWithChildren,
   ApiWaitlistRoute: ApiWaitlistRoute,
+  McpServerCardRoute: McpServerCardRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

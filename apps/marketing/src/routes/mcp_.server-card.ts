@@ -1,0 +1,29 @@
+import { createFileRoute } from '@tanstack/react-router'
+import card from '../../public/.well-known/mcp/server-card.json'
+
+export const Route = createFileRoute('/mcp_/server-card')({
+	server: {
+		handlers: {
+			GET: ({ request }) =>
+				Response.json(
+					{
+						$schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
+						...card.serverInfo,
+						description: 'Read the OpenAPI contract for the starter API.',
+						remotes: [
+							{
+								type: card.transport.type,
+								url: new URL(card.transport.endpoint, request.url).href,
+							},
+						],
+					},
+					{
+						headers: {
+							'Content-Type': 'application/mcp-server-card+json',
+							'Access-Control-Allow-Origin': '*',
+						},
+					},
+				),
+		},
+	},
+})

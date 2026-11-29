@@ -2,17 +2,33 @@ import { createFileRoute } from '@tanstack/react-router'
 import { Badge, CodeBlock, Card, Typography } from '@leitware/composables'
 import { AnchorButton, LinkButton, useHydrated } from '@workspace/shared'
 import { track } from '@workspace/observability/browser'
-import { t } from '@workspace/shared/lib/i18n'
+import { useSetupGuideTool } from './-use-setup-guide-tool'
+import Negotiator from 'negotiator'
+import { homepageCopy, homepageMarkdown } from './-homepage'
 import { repository, seo, site } from '../../lib/seo'
 import { MarketingFooter } from '../-components/footer'
 import { MarketingHeader } from '../-components/header'
 import { WaitlistForm } from './-waitlist-form'
 
-type HomeCopy = (typeof import('./-copy/en'))['default']
-const translations = import.meta.glob<{ default: HomeCopy }>('./-copy/*.ts')
-
 export const Route = createFileRoute('/$locale/')({
-	loader: ({ params }) => t(translations, params.locale),
+	headers: () => ({ Link: '</.well-known/api-catalog>; rel="api-catalog"', Vary: 'Accept' }),
+	server: {
+		handlers: {
+			GET: async ({ request, params, next }) => {
+				const accept = request.headers.get('Accept') ?? '*/*'
+				if (
+					new Negotiator({ headers: { accept } }).mediaType(['text/html', 'text/markdown']) !==
+					'text/markdown'
+				)
+					return next()
+				const response = await homepageMarkdown(params.locale)
+				response.headers.set('Vary', 'Accept')
+				response.headers.set('Link', '</.well-known/api-catalog>; rel="api-catalog"')
+				return response
+			},
+		},
+	},
+	loader: ({ params }) => homepageCopy(params.locale),
 	head: ({ loaderData, params }) => {
 		if (!loaderData) return {}
 		const head = seo(`/${params.locale}`, loaderData.seoTitle, loaderData.seoDescription)
@@ -30,6 +46,8 @@ export const Route = createFileRoute('/$locale/')({
 function HomePage() {
 	const copy = Route.useLoaderData()
 	const { locale } = Route.useParams()
+	useSetupGuideTool(locale)
+
 	const hydrated = useHydrated()
 	const commands = [
 		{ label: copy.clone, value: `git clone ${repository}.git my-idea` },

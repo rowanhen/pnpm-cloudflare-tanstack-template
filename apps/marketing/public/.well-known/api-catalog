@@ -1,0 +1,25 @@
+{
+	"linkset": [
+		{
+			"anchor": "https://pnpm-cloudflare-tanstack-template-marketing.pages.dev/api",
+			"service-desc": [
+				{
+					"href": "https://pnpm-cloudflare-tanstack-template-marketing.pages.dev/openapi.json",
+					"type": "application/json"
+				}
+			],
+			"service-doc": [
+				{
+					"href": "https://pnpm-cloudflare-tanstack-template-marketing.pages.dev/api-guide.md",
+					"type": "text/markdown"
+				}
+			],
+			"status": [
+				{
+					"href": "https://pnpm-cloudflare-tanstack-template-marketing.pages.dev/api/health",
+					"type": "application/json"
+				}
+			]
+		}
+	]
+}
