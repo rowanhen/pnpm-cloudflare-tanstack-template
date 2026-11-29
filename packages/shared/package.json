@@ -4,6 +4,7 @@
 	"type": "module",
 	"exports": {
 		".": "./src/index.tsx",
+		"./project": "./src/project.ts",
 		"./server-proxy": "./src/server-proxy.ts",
 		"./components/*": "./src/components/*.tsx",
 		"./lib/*": "./src/lib/*.ts",
@@ -24,7 +25,11 @@
 		"react": "^19.3.1"
 	},
 	"devDependencies": {
+		"@fontsource/inter": "^5.3.0",
 		"@types/react": "^19.3.0",
+		"postcss": "^8.5.34",
+		"satori": "^0.63.2",
+		"sharp": "^0.35.6",
 		"tailwindcss": "^4.3.5",
 		"typescript": "^7.0.2"
 	},

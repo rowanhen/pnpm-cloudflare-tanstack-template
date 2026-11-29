@@ -1,3 +1,6 @@
+import { ogImageMeta } from '@workspace/shared/lib/og-images'
+import { APP_NAME } from '@workspace/shared/project'
+import { marketingImages } from '../lib/og-images'
 import { Analytics } from '@workspace/shared/components/analytics'
 import type { ReactNode } from 'react'
 import {
@@ -16,13 +19,21 @@ import { ErrorScreen } from './-components/error'
 export const Route = createRootRouteWithContext<{
 	queryClient: QueryClient
 }>()({
-	head: () => ({
+	head: ({ matches }) => ({
 		meta: [
+			...ogImageMeta(
+				marketingImages(import.meta.env.VITE_SITE_NAME ?? APP_NAME),
+				import.meta.env.VITE_SITE_URL ?? 'http://localhost:3000',
+				matches.at(-1),
+			),
 			{ charSet: 'utf-8' },
 			{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
 		],
 		links: [
-			{ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+			{ rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+			{ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+			{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
+			{ rel: 'manifest', href: '/site.webmanifest' },
 			{ rel: 'stylesheet', href: styles },
 		],
 	}),

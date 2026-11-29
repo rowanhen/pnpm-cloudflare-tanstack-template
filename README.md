@@ -55,6 +55,10 @@ Project-wide lint rules live in [`lint/rules`](lint/rules). `prevent-markdown-do
 
 Oxlint flags each comment in hand-written JavaScript and TypeScript for review. Keep brief context about constraints and decisions. A TODO also raises an error when Git blame attributes its marker line to a commit more than 30 days old. New, uncommitted TODOs receive the ordinary comment warning.
 
+`pnpm lint:publishing` checks the public marketing site's icon set, web manifest, crawler resources, agent discovery files, and required discovery and API contract tests. Marketing and dashboard each need their own default `/og.png`. Both preview images and the crawler resources can be static assets or TanStack file routes. The favicon check rejects exact copies of the stock Vite and React SVG artwork. The homepage Link header is enforced separately by Oxlint.
+
+Marketing and dashboard generate 1200 × 630 previews from the shared Satori template and Composables theme on dev startup and build. In either app’s `src/lib/og-images.ts`, add an override with a unique lowercase slug, title, and description. A key such as `/$locale/guides/getting-started` covers the route, while `/en/guides/getting-started` takes precedence for that specific parameter value. Other pages use the app default. The generator owns `public/og.png` and the PNGs under `public/og/`. Keep the generated artwork with its source changes.
+
 CI runs lint, Vitest unit and Worker integration tests, type checks, builds and Playwright browser regression tests. The Worker tests include Cloudflare's Vitest plugin for runtime and binding checks, plus HTTP integration tests against an isolated local Worker. On main, a separate job deploys the verified build when Cloudflare Actions settings are configured. See the [Wrangler deployment guide](docs/manual-deployment.md#github-actions-deployment). Cloudflare resources, secrets and provider accounts use their native tools; this template does not maintain its own provisioning or teardown framework. Live provider checks are described in [verification](docs/verification.md).
 
 ## Guides

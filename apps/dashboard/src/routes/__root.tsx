@@ -1,3 +1,6 @@
+import { ogImageMeta } from '@workspace/shared/lib/og-images'
+import { APP_NAME } from '@workspace/shared/project'
+import { dashboardImages } from '../lib/og-images'
 import { Analytics } from '@workspace/shared/components/analytics'
 import type { ReactNode } from 'react'
 import { appMetaDescription, appTitle, ErrorPage, NotFoundPage } from '@workspace/shared'
@@ -15,9 +18,14 @@ import type { QueryClient } from '@tanstack/react-query'
 export const Route = createRootRouteWithContext<{
 	queryClient: QueryClient
 }>()({
-	head: () => ({
+	head: ({ matches }) => ({
 		links: [{ rel: 'stylesheet', href: styles }],
 		meta: [
+			...ogImageMeta(
+				dashboardImages(import.meta.env.VITE_SITE_NAME ?? APP_NAME),
+				import.meta.env.VITE_DASHBOARD_URL ?? 'http://localhost:3001',
+				matches.at(-1),
+			),
 			{ charSet: 'utf-8' },
 			{ name: 'robots', content: 'noindex, nofollow' },
 			{ name: 'viewport', content: 'width=device-width, initial-scale=1' },
