@@ -53,6 +53,8 @@ pnpm validate     # alias for pnpm check
 
 Project-wide lint rules live in [`lint/rules`](lint/rules). `prevent-markdown-docs` runs alongside Oxlint from `pnpm lint`, since Oxlint scans JavaScript and TypeScript rather than Markdown files.
 
+Oxlint flags each comment in hand-written JavaScript and TypeScript for review. Keep brief context about constraints and decisions. A TODO also raises an error when Git blame attributes its marker line to a commit more than 30 days old. New, uncommitted TODOs receive the ordinary comment warning.
+
 CI runs lint, Vitest unit and Worker integration tests, type checks, builds and Playwright browser regression tests. The Worker tests include Cloudflare's Vitest plugin for runtime and binding checks, plus HTTP integration tests against an isolated local Worker. On main, a separate job deploys the verified build when Cloudflare Actions settings are configured. See the [Wrangler deployment guide](docs/manual-deployment.md#github-actions-deployment). Cloudflare resources, secrets and provider accounts use their native tools; this template does not maintain its own provisioning or teardown framework. Live provider checks are described in [verification](docs/verification.md).
 
 ## Guides

@@ -8,7 +8,7 @@ export const preventCodeComments = defineRule({
 					context.report({
 						node: comment,
 						message:
-							'Review this code comment; keep only comments that explain a constraint or decision.',
+							'Does the code already explain this? Keep the comment only if it briefly explains a constraint or decision a reader would otherwise miss.',
 					})
 				}
 			},
