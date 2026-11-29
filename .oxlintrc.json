@@ -49,6 +49,10 @@
 	},
 	"overrides": [
 		{
+			"files": ["apps/marketing/src/routes/$locale/index.tsx"],
+			"rules": { "project/require-homepage-link-header": "error" }
+		},
+		{
 			"files": ["**/*.test.ts", "**/*.spec.ts", "**/*.test.tsx", "**/*.spec.tsx"],
 			"rules": {
 				"project/require-test-name": "error",

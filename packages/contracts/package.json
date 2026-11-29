@@ -5,6 +5,7 @@
 	"exports": {
 		".": "./src/index.ts",
 		"./client": "./src/client.ts",
+		"./openapi.json": "./src/generated/openapi.json",
 		"./operations": "./src/generated/operations.ts",
 		"./operation": "./src/operation.ts",
 		"./http": "./src/http.ts",

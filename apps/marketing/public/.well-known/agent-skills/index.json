@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+	"skills": [
+		{
+			"name": "explore-api",
+			"type": "skill-md",
+			"description": "Find the public API contract, documentation, and health endpoint for this starter.",
+			"url": "/.well-known/agent-skills/explore-api/SKILL.md",
+			"digest": "sha256:f1753e1125e888311e6fb31c92b3085be4355053e65b5890f514cb12f416d198"
+		}
+	]
+}
