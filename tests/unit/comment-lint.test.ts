@@ -73,7 +73,7 @@ describe('comment lint', () => {
 			)
 		const stale = lint()
 		assert.equal(stale.status, 1, stale.stdout + stale.stderr)
-		const diagnostics = z
+		const result = z
 			.array(
 				z.object({
 					code: z.string(),
@@ -81,7 +81,9 @@ describe('comment lint', () => {
 					labels: z.array(z.object({ span: z.object({ line: z.number() }) })),
 				}),
 			)
-			.parse(JSON.parse(stale.stdout).diagnostics)
+			.safeParse(JSON.parse(stale.stdout).diagnostics)
+		assert.ok(result.success, stale.stdout + stale.stderr)
+		const diagnostics = result.data
 		assert.deepEqual(
 			diagnostics
 				.filter((item) => item.severity === 'error')
