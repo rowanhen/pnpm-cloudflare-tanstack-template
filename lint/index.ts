@@ -1,5 +1,4 @@
 import { definePlugin } from '@oxlint/plugins'
-import { noStaleTodo } from './rules/no-stale-todo.ts'
 import { preventCodeComments } from './rules/prevent-code-comments.ts'
 import { requireTestName } from './rules/require-test-name.ts'
 import { requireTestSuite } from './rules/require-test-suite.ts'
@@ -14,7 +13,6 @@ export default definePlugin({
 	rules: {
 		'require-homepage-link-header': requireHomepageLinkHeader,
 		'prevent-code-comments': preventCodeComments,
-		'no-stale-todo': noStaleTodo,
 		'require-test-name': requireTestName,
 		'require-test-suite': requireTestSuite,
 		'require-feature-test-location': requireFeatureTestLocation,

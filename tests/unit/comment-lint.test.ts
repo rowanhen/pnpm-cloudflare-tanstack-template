@@ -4,7 +4,6 @@ import { mkdtemp, mkdir, copyFile, rm, symlink, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { z } from 'zod'
 import { describe, onTestFinished, test } from 'vitest'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -58,44 +57,22 @@ describe('comment lint', () => {
 		commit(29)
 		await writeFile(path, '// TODO: working tree\n' + recent)
 		await writeFile(join(cwd, 'new.ts'), '// TODO: untracked\n')
+		const paths = ['example.ts', 'new.ts', 'generated/example.ts']
+		const warnings = execFileSync(
+			process.execPath,
+			[join(root, 'node_modules/oxlint/bin/oxlint'), '--format', 'unix', ...paths],
+			{ cwd, encoding: 'utf8' },
+		)
+		assert.equal(warnings.match(/Does the code already explain this/g)?.length, 5)
 		const lint = () =>
-			spawnSync(
-				process.execPath,
-				[
-					join(root, 'node_modules/oxlint/bin/oxlint'),
-					'--format',
-					'json',
-					'example.ts',
-					'new.ts',
-					'generated/example.ts',
-				],
-				{ cwd, encoding: 'utf8' },
-			)
+			spawnSync(process.execPath, [join(root, 'lint/rules/no-stale-todo.ts'), ...paths], {
+				cwd,
+				encoding: 'utf8',
+			})
 		const stale = lint()
 		assert.equal(stale.status, 1, stale.stdout + stale.stderr)
-		const result = z
-			.array(
-				z.object({
-					code: z.string(),
-					severity: z.string(),
-					labels: z.array(z.object({ span: z.object({ line: z.number() }) })),
-				}),
-			)
-			.safeParse(JSON.parse(stale.stdout).diagnostics)
-		assert.ok(result.success, stale.stdout + stale.stderr)
-		const diagnostics = result.data
-		assert.deepEqual(
-			diagnostics
-				.filter((item) => item.severity === 'error')
-				.map((item) => [item.code, item.labels[0].span.line]),
-			[['project(no-stale-todo)', 3]],
-		)
-		assert.equal(
-			diagnostics.filter(
-				(item) => item.code === 'project(prevent-code-comments)' && item.severity === 'warning',
-			).length,
-			5,
-		)
+		assert.match(stale.stderr.trim(), /^example\.ts:3: error project\/no-stale-todo: [^\n]+$/)
+
 		await writeFile(
 			path,
 			recent.replace('TODO(owner): retire the fallback', 'Keep the legacy wire format.'),
