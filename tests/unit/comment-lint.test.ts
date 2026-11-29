@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtemp, mkdir, copyFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { mkdtemp, mkdir, cp, copyFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -14,7 +14,8 @@ describe('comment lint', () => {
 		const cwd = await mkdtemp(join(tmpdir(), 'comment-lint-'))
 		onTestFinished(() => rm(cwd, { recursive: true, force: true }))
 		await copyFile(join(root, '.oxlintrc.json'), join(cwd, '.oxlintrc.json'))
-		await symlink(join(root, 'lint'), join(cwd, 'lint'), 'dir')
+		await cp(join(root, 'lint'), join(cwd, 'lint'), { recursive: true })
+		await symlink(join(root, 'node_modules'), join(cwd, 'node_modules'), 'dir')
 		const git = (args: string[], env = process.env) => execFileSync('git', args, { cwd, env })
 		git(['init', '--quiet'])
 		const path = join(cwd, 'example.ts')
@@ -29,7 +30,7 @@ describe('comment lint', () => {
 		await writeFile(path, old)
 		await mkdir(join(cwd, 'generated'))
 		await writeFile(join(cwd, 'generated/example.ts'), '// TODO: generated\n')
-		const commit = (daysAgo: number) => {
+		const commit = (daysAgo: number, authorDaysAgo = daysAgo) => {
 			const date = new Date(Date.now() - daysAgo * 86_400_000).toISOString()
 			git(['add', 'example.ts', 'generated'])
 			git(
@@ -47,7 +48,7 @@ describe('comment lint', () => {
 				],
 				{
 					...process.env,
-					GIT_AUTHOR_DATE: date,
+					GIT_AUTHOR_DATE: new Date(Date.now() - authorDaysAgo * 86_400_000).toISOString(),
 					GIT_COMMITTER_DATE: date,
 				},
 			)
@@ -55,7 +56,7 @@ describe('comment lint', () => {
 		commit(31)
 		const recent = old + '// todo: recent marker\n'
 		await writeFile(path, recent)
-		commit(29)
+		commit(29, 60)
 		await writeFile(path, '// TODO: working tree\n' + recent)
 		await writeFile(join(cwd, 'new.ts'), '// TODO: untracked\n')
 		const lint = (paths = ['example.ts', 'new.ts', 'generated/example.ts']) =>

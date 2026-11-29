@@ -53,7 +53,7 @@ pnpm validate     # alias for pnpm check
 
 Project-wide lint rules live in [`lint/rules`](lint/rules). `prevent-markdown-docs` runs alongside Oxlint from `pnpm lint`, since Oxlint scans JavaScript and TypeScript rather than Markdown files.
 
-Oxlint flags each comment in hand-written JavaScript and TypeScript for review. Keep brief context about constraints and decisions. A TODO also raises an error when Git blame attributes its marker line to a commit more than 30 days old. New, uncommitted TODOs receive the ordinary comment warning.
+Oxlint flags each comment in hand-written JavaScript and TypeScript for review. Keep brief context about constraints and decisions. The separate Oxlint rule `project/no-stale-todo` reports an error when Git blame attributes a TODO marker line to a commit more than 30 days old. New, uncommitted TODOs receive the ordinary comment warning.
 
 `pnpm lint:publishing` checks the public marketing site's icon set, web manifest, crawler resources, agent discovery files, and required discovery and API contract tests. Marketing and dashboard each need their own default `/og.png`. Both preview images and the crawler resources can be static assets or TanStack file routes. The favicon check rejects exact copies of the stock Vite and React SVG artwork. The homepage Link header is enforced separately by Oxlint.
 

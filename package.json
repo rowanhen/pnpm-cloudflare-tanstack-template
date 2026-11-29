@@ -49,6 +49,7 @@
 		"@playwright/test": "1.65.1",
 		"@types/node": "26.6.6",
 		"effect": "4.1.4",
+		"es-git": "0.7.0",
 		"orval": "8.48.0",
 		"oxfmt": "^0.79.0",
 		"oxlint": "^1.94.0",
