@@ -10,6 +10,7 @@ import { Schema as S } from 'effect'
 import type { Handler, InputOf, SuccessOf, FailureOf } from '../operation'
 export const listTodos200ResponseTodosMax = 100
 
+export const listTodos200ResponseTodosItemTitleMin = 1
 export const listTodos200ResponseTodosItemTitleMax = 200
 
 export const listTodos200ResponseTodosItemTitleRegExp = new RegExp('\\S')
@@ -19,7 +20,7 @@ export const ListTodos200Response = S.Struct({
 		S.Struct({
 			id: S.String,
 			title: S.String.check(
-				S.isMinLength(1),
+				S.isMinLength(listTodos200ResponseTodosItemTitleMin),
 				S.isMaxLength(listTodos200ResponseTodosItemTitleMax),
 				S.isPattern(listTodos200ResponseTodosItemTitleRegExp),
 			),
@@ -89,18 +90,20 @@ export type ListTodosInput = InputOf<typeof listTodos>
 export type ListTodosSuccess = SuccessOf<typeof listTodos>
 export type ListTodosFailure = FailureOf<typeof listTodos>
 export type ListTodosHandler<R = never, E = never> = Handler<typeof listTodos, R, E>
+export const createTodoBodyTitleMin = 1
 export const createTodoBodyTitleMax = 200
 
 export const createTodoBodyTitleRegExp = new RegExp('\\S')
 
 export const CreateTodoBody = S.Struct({
 	title: S.String.check(
-		S.isMinLength(1),
+		S.isMinLength(createTodoBodyTitleMin),
 		S.isMaxLength(createTodoBodyTitleMax),
 		S.isPattern(createTodoBodyTitleRegExp),
 	),
 })
 
+export const createTodo201ResponseTodoTitleMin = 1
 export const createTodo201ResponseTodoTitleMax = 200
 
 export const createTodo201ResponseTodoTitleRegExp = new RegExp('\\S')
@@ -109,7 +112,7 @@ export const CreateTodo201Response = S.Struct({
 	todo: S.Struct({
 		id: S.String,
 		title: S.String.check(
-			S.isMinLength(1),
+			S.isMinLength(createTodo201ResponseTodoTitleMin),
 			S.isMaxLength(createTodo201ResponseTodoTitleMax),
 			S.isPattern(createTodo201ResponseTodoTitleRegExp),
 		),
@@ -192,12 +195,14 @@ export type CreateTodoInput = InputOf<typeof createTodo>
 export type CreateTodoSuccess = SuccessOf<typeof createTodo>
 export type CreateTodoFailure = FailureOf<typeof createTodo>
 export type CreateTodoHandler<R = never, E = never> = Handler<typeof createTodo, R, E>
+export const getTodoPathIdMin = 1
 export const getTodoPathIdMax = 200
 
 export const GetTodoParams = S.Struct({
-	id: S.String.check(S.isMinLength(1), S.isMaxLength(getTodoPathIdMax)),
+	id: S.String.check(S.isMinLength(getTodoPathIdMin), S.isMaxLength(getTodoPathIdMax)),
 })
 
+export const getTodo200ResponseTodoTitleMin = 1
 export const getTodo200ResponseTodoTitleMax = 200
 
 export const getTodo200ResponseTodoTitleRegExp = new RegExp('\\S')
@@ -206,7 +211,7 @@ export const GetTodo200Response = S.Struct({
 	todo: S.Struct({
 		id: S.String,
 		title: S.String.check(
-			S.isMinLength(1),
+			S.isMinLength(getTodo200ResponseTodoTitleMin),
 			S.isMaxLength(getTodo200ResponseTodoTitleMax),
 			S.isPattern(getTodo200ResponseTodoTitleRegExp),
 		),
@@ -282,12 +287,14 @@ export type GetTodoInput = InputOf<typeof getTodo>
 export type GetTodoSuccess = SuccessOf<typeof getTodo>
 export type GetTodoFailure = FailureOf<typeof getTodo>
 export type GetTodoHandler<R = never, E = never> = Handler<typeof getTodo, R, E>
+export const updateTodoPathIdMin = 1
 export const updateTodoPathIdMax = 200
 
 export const UpdateTodoParams = S.Struct({
-	id: S.String.check(S.isMinLength(1), S.isMaxLength(updateTodoPathIdMax)),
+	id: S.String.check(S.isMinLength(updateTodoPathIdMin), S.isMaxLength(updateTodoPathIdMax)),
 })
 
+export const updateTodoBodyTitleMin = 1
 export const updateTodoBodyTitleMax = 200
 
 export const updateTodoBodyTitleRegExp = new RegExp('\\S')
@@ -295,7 +302,7 @@ export const updateTodoBodyTitleRegExp = new RegExp('\\S')
 export const UpdateTodoBody = S.Struct({
 	title: S.optional(
 		S.String.check(
-			S.isMinLength(1),
+			S.isMinLength(updateTodoBodyTitleMin),
 			S.isMaxLength(updateTodoBodyTitleMax),
 			S.isPattern(updateTodoBodyTitleRegExp),
 		),
@@ -303,6 +310,7 @@ export const UpdateTodoBody = S.Struct({
 	completed: S.optional(S.Boolean),
 })
 
+export const updateTodo200ResponseTodoTitleMin = 1
 export const updateTodo200ResponseTodoTitleMax = 200
 
 export const updateTodo200ResponseTodoTitleRegExp = new RegExp('\\S')
@@ -311,7 +319,7 @@ export const UpdateTodo200Response = S.Struct({
 	todo: S.Struct({
 		id: S.String,
 		title: S.String.check(
-			S.isMinLength(1),
+			S.isMinLength(updateTodo200ResponseTodoTitleMin),
 			S.isMaxLength(updateTodo200ResponseTodoTitleMax),
 			S.isPattern(updateTodo200ResponseTodoTitleRegExp),
 		),
@@ -401,10 +409,11 @@ export type UpdateTodoInput = InputOf<typeof updateTodo>
 export type UpdateTodoSuccess = SuccessOf<typeof updateTodo>
 export type UpdateTodoFailure = FailureOf<typeof updateTodo>
 export type UpdateTodoHandler<R = never, E = never> = Handler<typeof updateTodo, R, E>
+export const deleteTodoPathIdMin = 1
 export const deleteTodoPathIdMax = 200
 
 export const DeleteTodoParams = S.Struct({
-	id: S.String.check(S.isMinLength(1), S.isMaxLength(deleteTodoPathIdMax)),
+	id: S.String.check(S.isMinLength(deleteTodoPathIdMin), S.isMaxLength(deleteTodoPathIdMax)),
 })
 
 export const DeleteTodo400Response = S.Struct({

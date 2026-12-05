@@ -8,6 +8,7 @@
 import { Schema as S } from 'effect'
 
 import type { Handler, InputOf, SuccessOf, FailureOf } from '../operation'
+export const getStorefront200ResponseProductsItemAmountMin = 1
 
 export const GetStorefront200Response = S.Struct({
 	enabled: S.Boolean,
@@ -16,7 +17,9 @@ export const GetStorefront200Response = S.Struct({
 			id: S.Literals(['purchase', 'subscription']),
 			name: S.String,
 			description: S.NullOr(S.String),
-			amount: S.Number.check(S.isGreaterThanOrEqualTo(1)),
+			amount: S.Number.check(
+				S.isGreaterThanOrEqualTo(getStorefront200ResponseProductsItemAmountMin),
+			),
 			currency: S.String,
 			interval: S.NullOr(S.String),
 		}),
@@ -107,11 +110,13 @@ export const CreateStorefrontCheckoutBody = S.Struct({
 	),
 })
 
+export const createStorefrontCheckout200ResponseClientSecretMin = 1
+
 export const createStorefrontCheckout200ResponsePublishableKeyRegExp = new RegExp('^pk_test_')
 
 export const CreateStorefrontCheckout200Response = S.Struct({
 	sessionId: S.String,
-	clientSecret: S.String.check(S.isMinLength(1)),
+	clientSecret: S.String.check(S.isMinLength(createStorefrontCheckout200ResponseClientSecretMin)),
 	publishableKey: S.String.check(
 		S.isPattern(createStorefrontCheckout200ResponsePublishableKeyRegExp),
 	),

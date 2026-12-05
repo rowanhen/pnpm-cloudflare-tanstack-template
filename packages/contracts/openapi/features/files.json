@@ -20,8 +20,7 @@
 											}
 										},
 										"cursor": {
-											"type": "string",
-											"nullable": true
+											"type": ["string", "null"]
 										}
 									},
 									"required": ["files", "cursor"]
@@ -131,7 +130,7 @@
 						"application/octet-stream": {
 							"schema": {
 								"type": "string",
-								"format": "binary"
+								"contentMediaType": "application/octet-stream"
 							}
 						}
 					}
@@ -181,7 +180,7 @@
 							"application/octet-stream": {
 								"schema": {
 									"type": "string",
-									"format": "binary"
+									"contentMediaType": "application/octet-stream"
 								}
 							}
 						}

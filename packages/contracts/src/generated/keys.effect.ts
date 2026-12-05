@@ -81,6 +81,7 @@ export type ListKeysInput = InputOf<typeof listKeys>
 export type ListKeysSuccess = SuccessOf<typeof listKeys>
 export type ListKeysFailure = FailureOf<typeof listKeys>
 export type ListKeysHandler<R = never, E = never> = Handler<typeof listKeys, R, E>
+export const createKeyBodyNameMin = 1
 export const createKeyBodyNameMax = 60
 
 export const createKeyBodyNameRegExp = new RegExp('.*\\S.*')
@@ -88,7 +89,7 @@ export const createKeyBodyScopeDefault = 'todos:read'
 
 export const CreateKeyBody = S.Struct({
 	name: S.String.check(
-		S.isMinLength(1),
+		S.isMinLength(createKeyBodyNameMin),
 		S.isMaxLength(createKeyBodyNameMax),
 		S.isPattern(createKeyBodyNameRegExp),
 	),

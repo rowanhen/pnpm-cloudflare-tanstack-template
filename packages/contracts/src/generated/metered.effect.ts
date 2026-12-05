@@ -10,6 +10,7 @@ import { Effect, Schema as S } from 'effect'
 import type { Handler, InputOf, SuccessOf, FailureOf } from '../operation'
 export const listApiTodos200ResponseTodosMax = 100
 
+export const listApiTodos200ResponseTodosItemTitleMin = 1
 export const listApiTodos200ResponseTodosItemTitleMax = 200
 
 export const listApiTodos200ResponseTodosItemTitleRegExp = new RegExp('\\S')
@@ -19,7 +20,7 @@ export const ListApiTodos200Response = S.Struct({
 		S.Struct({
 			id: S.String,
 			title: S.String.check(
-				S.isMinLength(1),
+				S.isMinLength(listApiTodos200ResponseTodosItemTitleMin),
 				S.isMaxLength(listApiTodos200ResponseTodosItemTitleMax),
 				S.isPattern(listApiTodos200ResponseTodosItemTitleRegExp),
 			),

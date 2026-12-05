@@ -60,8 +60,7 @@
 						"type": "boolean"
 					},
 					"image": {
-						"type": "string",
-						"nullable": true
+						"type": ["string", "null"]
 					}
 				},
 				"required": ["id", "name", "email", "emailVerified", "image"]

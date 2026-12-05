@@ -9,11 +9,12 @@ import { Effect, Schema as S } from 'effect'
 
 import type { Handler, InputOf, SuccessOf, FailureOf } from '../operation'
 export const listFilesQueryLimitDefault = 100
+export const listFilesQueryLimitMin = 1
 export const listFilesQueryLimitMax = 1000
 
 export const ListFilesQueryParams = S.Struct({
 	limit: S.Number.check(
-		S.isGreaterThanOrEqualTo(1),
+		S.isGreaterThanOrEqualTo(listFilesQueryLimitMin),
 		S.isLessThanOrEqualTo(listFilesQueryLimitMax),
 	).pipe(S.withDecodingDefaultType(Effect.succeed(listFilesQueryLimitDefault))),
 	cursor: S.optional(S.String),

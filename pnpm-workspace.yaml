@@ -2,7 +2,10 @@ packages:
   - 'apps/*'
   - 'packages/*'
 
+shamefullyHoist: true
+
 allowBuilds:
+  core-js: false # Its postinstall only displays a funding message.
   esbuild: true
   workerd: true
 

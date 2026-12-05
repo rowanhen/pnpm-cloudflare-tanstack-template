@@ -78,15 +78,14 @@
 											"type": "boolean"
 										},
 										"entry": {
-											"type": "object",
+											"type": ["object", "null"],
 											"additionalProperties": false,
 											"properties": {
 												"created_at": {
 													"type": "string"
 												}
 											},
-											"required": ["created_at"],
-											"nullable": true
+											"required": ["created_at"]
 										}
 									},
 									"required": ["joined", "entry"]
