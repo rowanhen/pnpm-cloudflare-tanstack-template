@@ -11,9 +11,7 @@
 		"./columns": "./src/columns.ts"
 	},
 	"scripts": {
-		"typecheck": "tsc --noEmit",
-		"db:generate": "pnpm --dir ../.. db:generate",
-		"db:check": "pnpm --dir ../.. db:check"
+		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
 		"drizzle-orm": "0.45.4"

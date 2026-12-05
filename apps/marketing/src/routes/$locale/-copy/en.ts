@@ -63,7 +63,6 @@ export default {
 	providerNote: 'Google, Stripe, email and PostHog need provider setup.',
 	waitlistTitle: 'Try the waitlist',
 	testsTitle: 'Run the tests',
-	testsDescription:
-		'pnpm check runs formatting, schema, unit and API tests, type checks, builds and browser tests.',
+	testsDescription: 'pnpm check runs lint, formatting, unit and API tests, type checks and builds.',
 	setupDocs: 'Setup & deployment',
 }
