@@ -2,7 +2,7 @@
 
 A TypeScript starter with a waitlist website, email code sign-in, a private dashboard and a REST API on Cloudflare. Uses TanStack Start, Drizzle, D1, R2 and Composables v6. Both frontends load the Kumo preset from `@leitware/composables/presets/kumo.css` through `packages/shared/src/styles.css`.
 
-[Live example](https://devtemplate.leitware.com) · [Beginner setup](docs/getting-started.md) · [Integration verification](docs/verification.md)
+[Live example](https://devtemplate.leitware.com) · [Live API health](https://api.devtemplate.leitware.com/api/health) · [Beginner setup](docs/getting-started.md) · [Integration verification](docs/verification.md)
 
 The tracked root `.env.store` contains **dotenvx-encrypted settings** for local, test, and production environments. Keep `.env.keys` private. `pnpm setup:local` decrypts local settings into the ignored `apps/api/.dev.vars` file used by Wrangler.
 
@@ -83,6 +83,6 @@ Storage starts with one D1 database containing all application tables, one typed
 
 Run `pnpm dev`, open the dashboard login, and enter an email address. In local development, read the six-digit code under Email sending in [Wrangler Local Explorer](http://localhost:8787/cdn-cgi/local/explorer). For production, configure the Worker's `EMAIL` binding and set `EMAIL_FROM` to a sender on a verified Cloudflare Email Service domain.
 
-Set `AUTH_URL` to the dashboard origin and `SITE_URL` to the marketing origin. Include both in `ALLOWED_ORIGINS`. Apply the D1 migrations before starting the Worker. In a remote MCP client that supports OAuth dynamic client registration, connect to `<SITE_URL>/mcp`. Sign in on the dashboard and approve the connection once. The `workspace` grant covers every enabled tool for that user.
+Set `API_URL` to the public API origin, `DASHBOARD_URL` to the dashboard origin, and `SITE_URL` to the marketing origin. Include the browser origins in `ALLOWED_ORIGINS`. Apply the D1 migrations before starting the Worker. In a remote MCP client that supports OAuth dynamic client registration, connect to `<API_URL>/mcp`. Sign in on the dashboard and approve the connection once. The `workspace` grant covers every enabled tool for that user.
 
 To publish an operation as an MCP tool, keep its feature tag first and append `mcp` (for example, `"tags": ["todos", "mcp"]`). Give the operation a description that explains its purpose, result and side effects. Orval derives the tool name from the operation ID, schemas from the contract, and behavioral hints from the HTTP method. Run `pnpm api:generate` after changing the contract. The generated tools support listing, creating, reading, updating and deleting the signed-in user's todos. The contract's API description supplies the MCP server instructions. For HTTP operations, omit `security` to inherit the session requirement, use `"security": []` for public access, or use the existing named scheme for API keys or signed Stripe webhooks.

@@ -30,13 +30,13 @@ export function remoteMcp(c: Context<ApiBindings>) {
 				signal: request.signal,
 				[toolTransport]: async (path, init) => {
 					const headers = new Headers(init?.headers)
-					headers.set('Origin', new URL(c.env.AUTH_URL).origin)
+					headers.set('Origin', new URL(c.env.DASHBOARD_URL).origin)
 					return api.request(path, { ...init, headers }, c.env)
 				},
 			}
 			return createMcpHandler(() => {
 				const { server } = createMcpServer(options)
-				const uri = new URL('/openapi.json', resource).href
+				const uri = new URL('/openapi.json', c.env.SITE_URL).href
 				server.registerResource('API contract', uri, { mimeType: 'application/json' }, () => ({
 					contents: [{ uri, mimeType: 'application/json', text: JSON.stringify(contract) }],
 				}))

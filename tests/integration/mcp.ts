@@ -3,7 +3,7 @@ import { createHash, randomBytes } from 'node:crypto'
 
 export async function testMcpConnection(base: string, otherSession: string) {
 	const dashboard = 'http://localhost:3001'
-	const resource = 'http://localhost:3000/mcp'
+	const resource = new URL('/mcp', base).href
 	const callback = 'https://client.example.test/callback'
 	const request = (path: string, init: RequestInit = {}) =>
 		fetch(new URL(path, base), { ...init, redirect: 'manual', signal: AbortSignal.timeout(15000) })
@@ -28,6 +28,7 @@ export async function testMcpConnection(base: string, otherSession: string) {
 	const metadata = await json(await request('/.well-known/oauth-protected-resource/mcp'))
 	assert.equal(metadata.resource, resource)
 	const issuer = await json(await request('/.well-known/oauth-authorization-server/api/auth'))
+	assert.equal(issuer.issuer, new URL('/api/auth', base).href)
 	assert.ok(issuer.code_challenge_methods_supported.includes('S256'))
 	const { client_id } = await json(
 		await post('/api/auth/oauth2/register', {
@@ -54,6 +55,7 @@ export async function testMcpConnection(base: string, otherSession: string) {
 		headers: { Accept: 'text/html' },
 	})
 	const login = new URL(authorize.headers.get('location') ?? (await json(authorize)).url, dashboard)
+	assert.equal(login.origin, dashboard)
 	assert.equal(login.pathname, '/login')
 	const email = 'mcp-user@example.test'
 	const sent = await post(
@@ -70,6 +72,7 @@ export async function testMcpConnection(base: string, otherSession: string) {
 		oauth_query: login.search.slice(1),
 	})
 	const consent = new URL((await json(signed)).url, dashboard)
+	assert.equal(consent.origin, dashboard)
 	assert.equal(consent.pathname, '/connect')
 	assert.equal((await post('/api/auth/sign-in/email-otp', { email, otp })).ok, false)
 	const Cookie = signed.headers

@@ -7,10 +7,16 @@ const sourceOrigin = new URL(manifest.host.documentationUrl).origin
 const catalogs = new Map([
 	['/.well-known/api-catalog', 'application/linkset+json'],
 	['/.well-known/ai-catalog.json', 'application/json'],
+	['/.well-known/mcp/server-card.json', 'application/json'],
 ])
 
-async function catalogAt(path: string, origin: URL) {
+async function catalogAt(path: string, origin: URL, api: URL) {
 	const contents = await readFile(new URL('./public' + path, import.meta.url), 'utf8')
+	if (path === '/.well-known/mcp/server-card.json') {
+		const card = JSON.parse(contents)
+		card.transport.endpoint = new URL(card.transport.endpoint, api).href
+		return JSON.stringify(card)
+	}
 	return contents
 		.replaceAll(sourceOrigin, origin.origin)
 		.replaceAll(
@@ -19,8 +25,9 @@ async function catalogAt(path: string, origin: URL) {
 		)
 }
 
-export function discoveryAssets(siteUrl: string) {
+export function discoveryAssets(siteUrl: string, apiUrl: string) {
 	const origin = new URL(siteUrl)
+	const api = new URL(apiUrl)
 	if (!['http:', 'https:'].includes(origin.protocol))
 		throw new Error('VITE_SITE_URL must use HTTP or HTTPS')
 	const devPlugin: Plugin = {
@@ -31,7 +38,7 @@ export function discoveryAssets(siteUrl: string) {
 				const type = catalogs.get(path)
 				if (!type || !['GET', 'HEAD'].includes(req.method ?? '')) return next()
 				try {
-					const body = await catalogAt(path, origin)
+					const body = await catalogAt(path, origin, api)
 					res.setHeader('Content-Type', type)
 					if (path.endsWith('ai-catalog.json')) res.setHeader('Access-Control-Allow-Origin', '*')
 					res.end(req.method === 'HEAD' ? undefined : body)
@@ -45,7 +52,7 @@ export function discoveryAssets(siteUrl: string) {
 		devPlugin,
 		async publish(publicDir: string) {
 			for (const path of catalogs.keys())
-				await writeFile(join(publicDir, path), await catalogAt(path, origin))
+				await writeFile(join(publicDir, path), await catalogAt(path, origin, api))
 		},
 	}
 }

@@ -108,7 +108,7 @@ describe('project scripts', () => {
 			await mkdir(join(directory, 'apps', app), { recursive: true })
 		await writeFile(
 			join(directory, 'apps/api/wrangler.ci.json'),
-			JSON.stringify({ name: 'api-prod', vars: { AUTH_URL: 'https://dashboard.example.test' } }),
+			JSON.stringify({ name: 'api-prod', vars: {} }),
 		)
 		const marketing = { name: 'marketing', services: [{ binding: 'API', service: 'old-api' }] }
 		await writeFile(join(directory, 'apps/marketing/wrangler.json'), JSON.stringify(marketing))
@@ -121,7 +121,12 @@ describe('project scripts', () => {
 			spawnSync(process.execPath, [join(root, 'scripts/configure-deployment.ts')], {
 				cwd: directory,
 				encoding: 'utf8',
-				env: { ...process.env, VITE_SITE_URL: 'https://site.example.test' },
+				env: {
+					...process.env,
+					VITE_SITE_URL: 'https://site.example.test',
+					VITE_API_URL: 'https://api.example.test',
+					VITE_DASHBOARD_URL: 'https://dashboard.example.test',
+				},
 			})
 		const invalid = run()
 		assert.ifError(invalid.error)

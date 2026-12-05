@@ -4,7 +4,7 @@ import card from '../../public/.well-known/mcp/server-card.json'
 export const Route = createFileRoute('/mcp_/server-card')({
 	server: {
 		handlers: {
-			GET: ({ request }) =>
+			GET: () =>
 				Response.json(
 					{
 						$schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
@@ -13,7 +13,10 @@ export const Route = createFileRoute('/mcp_/server-card')({
 						remotes: [
 							{
 								type: card.transport.type,
-								url: new URL(card.transport.endpoint, request.url).href,
+								url: new URL(
+									card.transport.endpoint,
+									import.meta.env.VITE_API_URL ?? 'http://localhost:8787',
+								).href,
 							},
 						],
 					},

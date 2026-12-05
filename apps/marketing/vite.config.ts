@@ -12,7 +12,10 @@ import { marketingImages } from './src/lib/og-images.ts'
 export default defineConfig(async ({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), 'VITE_')
 	await publishOgImages(marketingImages(env.VITE_SITE_NAME ?? APP_NAME), 'public')
-	const assets = discoveryAssets(env.VITE_SITE_URL ?? 'http://localhost:3000')
+	const assets = discoveryAssets(
+		env.VITE_SITE_URL ?? 'http://localhost:3000',
+		env.VITE_API_URL ?? 'http://localhost:8787',
+	)
 	return {
 		server: { port: 3000 },
 		resolve: { tsconfigPaths: true },
