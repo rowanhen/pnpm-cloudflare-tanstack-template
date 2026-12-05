@@ -1,3 +1,4 @@
+import { AppTheme } from '@workspace/shared/components/theme'
 import { ogImageMeta } from '@workspace/shared/lib/og-images'
 import { APP_NAME } from '@workspace/shared/project'
 import { dashboardImages } from '../lib/og-images'
@@ -52,12 +53,12 @@ const analyticsConfig = {
 function RootComponent({ children }: { children: ReactNode }) {
 	const pathname = useRouterState({ select: (state) => state.location.pathname })
 	return (
-		<html lang="en">
+		<html suppressHydrationWarning lang="en">
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				{children}
+				<AppTheme>{children}</AppTheme>
 				<Analytics config={analyticsConfig} pathname={pathname} />
 				<Scripts />
 			</body>

@@ -1,5 +1,5 @@
 import { Alert, Button, Skeleton, Input, Field, FieldLabel } from '@leitware/composables'
-import { useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import { loadStripe } from '@stripe/stripe-js'
 import {
 	CheckoutElementsProvider,
@@ -14,6 +14,26 @@ function stripeClient(key: string) {
 	const client = loadStripe(key)
 	clients.set(key, client)
 	return client
+}
+function subscribeToTheme(onChange: () => void) {
+	const observer = new MutationObserver(onChange)
+	observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+	return () => observer.disconnect()
+}
+function readAppearance(dark: boolean) {
+	if (typeof document === 'undefined') return undefined
+	const root = document.documentElement
+	const styles = getComputedStyle(root)
+	return {
+		theme: dark ? ('night' as const) : ('stripe' as const),
+		variables: {
+			colorPrimary: styles.getPropertyValue('--bg-fill-primary').trim(),
+			colorText: styles.getPropertyValue('--text-default').trim(),
+			colorBackground: styles.getPropertyValue('--bg-surface-default').trim(),
+			fontFamily: styles.fontFamily,
+			borderRadius: styles.getPropertyValue('--radius').trim(),
+		},
+	}
 }
 export default function PaymentForm({
 	publishableKey,
@@ -30,17 +50,12 @@ export default function PaymentForm({
 	onComplete: () => void | Promise<void>
 	onBack?: () => void
 }) {
-	const [appearance] = useState(() => {
-		if (typeof document === 'undefined') return undefined
-		const theme = getComputedStyle(document.documentElement)
-		return {
-			colorPrimary: theme.getPropertyValue('--bg-fill-primary').trim(),
-			colorText: theme.getPropertyValue('--text-default').trim(),
-			colorBackground: theme.getPropertyValue('--bg-surface-default').trim(),
-			fontFamily: theme.fontFamily,
-			borderRadius: theme.getPropertyValue('--radius').trim(),
-		}
-	})
+	const dark = useSyncExternalStore(
+		subscribeToTheme,
+		() => document.documentElement.classList.contains('dark'),
+		() => false,
+	)
+	const appearance = useMemo(() => readAppearance(dark), [dark])
 
 	return (
 		<CheckoutElementsProvider
@@ -48,10 +63,7 @@ export default function PaymentForm({
 			options={{
 				clientSecret,
 				elementsOptions: {
-					appearance: {
-						theme: 'stripe',
-						variables: appearance,
-					},
+					appearance,
 				},
 			}}
 		>
