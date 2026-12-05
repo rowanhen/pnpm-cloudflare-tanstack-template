@@ -1,5 +1,13 @@
-import { Alert, Button, Field, FieldLabel, Input, OTPInput } from '@leitware/composables'
-import { AppShell, appTitle, useHydrated } from '@workspace/shared'
+import {
+	Alert,
+	Button,
+	Field,
+	FieldLabel,
+	Input,
+	OTPInput,
+	Typography,
+} from '@leitware/composables'
+import { appTitle, useHydrated } from '@workspace/shared'
 import { useState } from 'react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { getSession } from '../../lib/session'
@@ -25,9 +33,9 @@ function LoginPage() {
 	const [busy, setBusy] = useState(false)
 	const [error, setError] = useState('')
 	return (
-		<AppShell title="Sign in">
+		<main className="grid min-h-dvh place-items-center px-4 py-8">
 			<form
-				className="flex max-w-sm flex-col gap-4"
+				className="flex w-full min-w-0 max-w-sm flex-col gap-4"
 				onSubmit={async (event) => {
 					event.preventDefault()
 					if (busy) return
@@ -53,10 +61,14 @@ function LoginPage() {
 					}
 				}}
 			>
+				<Typography as="h1" variant="heading-500" className="text-center">
+					Sign in
+				</Typography>
 				{sent ? (
 					<>
-						<p>Enter the six-digit code sent to {email}.</p>
+						<p className="text-center wrap-anywhere">Enter the six-digit code sent to {email}.</p>
 						<OTPInput
+							className="self-center"
 							aria-label="Sign-in code"
 							value={otp}
 							onValueChange={setOtp}
@@ -100,6 +112,6 @@ function LoginPage() {
 				)}
 				{error && <Alert type="negative">{error}</Alert>}
 			</form>
-		</AppShell>
+		</main>
 	)
 }
