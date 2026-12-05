@@ -10,7 +10,7 @@ const dependencies = (env: Env) => ({
 	gateway: stripeGateway({
 		secretKey: env.STRIPE_SECRET_KEY,
 		webhookSecret: env.STRIPE_WEBHOOK_SECRET,
-		origin: env.AUTH_URL,
+		origin: env.DASHBOARD_URL,
 	}),
 })
 export const userCheckout = (env: Env, user: { id: string; email: string }) =>

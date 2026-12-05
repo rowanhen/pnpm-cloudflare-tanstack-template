@@ -5,8 +5,8 @@ const apiConfig = z
 	.object({ name: z.string().min(1), vars: z.record(z.string(), z.string()) })
 	.passthrough()
 	.parse(JSON.parse(await readFile('apps/api/wrangler.ci.json', 'utf8')))
-const siteUrl = z.url().parse(process.env.VITE_SITE_URL)
-apiConfig.vars.SITE_URL = siteUrl.replace(/\/$/, '')
+for (const key of ['SITE_URL', 'API_URL', 'DASHBOARD_URL'])
+	apiConfig.vars[key] = new URL(z.httpUrl().parse(process.env['VITE_' + key])).origin
 
 const apps = await Promise.all(
 	(['marketing', 'dashboard'] as const).map(async (app) => {

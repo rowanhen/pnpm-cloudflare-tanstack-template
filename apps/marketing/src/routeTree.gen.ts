@@ -14,7 +14,6 @@ import { Route as LocaleRouteRouteImport } from './routes/$locale/route'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as ErrorRouteImport } from './routes/error'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as McpRouteImport } from './routes/mcp'
 import { Route as OpenapiDotjsonRouteImport } from './routes/openapi[.]json'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -28,7 +27,6 @@ import { Route as LocaleCheckoutIndexRouteImport } from './routes/$locale/checko
 import { Route as LocaleCheckoutCompleteRouteImport } from './routes/$locale/checkout/complete'
 import { Route as LocalePrivacyIndexRouteImport } from './routes/$locale/privacy/index'
 import { Route as LocaleWaitlistSuccessRouteImport } from './routes/$locale/waitlist/success'
-import { Route as DotwellKnownOauthProtectedResourceMcpRouteImport } from './routes/[.]well-known.oauth-protected-resource.mcp'
 import { Route as ApiStorefrontCheckoutsRouteImport } from './routes/api/storefront/checkouts'
 import { Route as ApiStorefrontStatusRouteImport } from './routes/api/storefront/status'
 import { Route as LocaleGuidesGettingStartedIndexRouteImport } from './routes/$locale/guides/getting-started/index'
@@ -56,11 +54,6 @@ const ErrorRoute = ErrorRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OpenapiDotjsonRoute = OpenapiDotjsonRouteImport.update({
@@ -128,12 +121,6 @@ const LocaleWaitlistSuccessRoute = LocaleWaitlistSuccessRouteImport.update({
   path: '/waitlist/success',
   getParentRoute: () => LocaleRouteRoute,
 } as any)
-const DotwellKnownOauthProtectedResourceMcpRoute =
-  DotwellKnownOauthProtectedResourceMcpRouteImport.update({
-    id: '/.well-known/oauth-protected-resource/mcp',
-    path: '/.well-known/oauth-protected-resource/mcp',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const ApiStorefrontCheckoutsRoute = ApiStorefrontCheckoutsRouteImport.update({
   id: '/checkouts',
   path: '/checkouts',
@@ -157,7 +144,6 @@ export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/error': typeof ErrorRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/mcp': typeof McpRoute
   '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -169,7 +155,6 @@ export interface FileRoutesByFullPath {
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
-  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
   '/api/storefront/checkouts': typeof ApiStorefrontCheckoutsRoute
   '/api/storefront/status': typeof ApiStorefrontStatusRoute
   '/$locale/checkout/': typeof LocaleCheckoutIndexRoute
@@ -181,7 +166,6 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/error': typeof ErrorRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/mcp': typeof McpRoute
   '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -193,7 +177,6 @@ export interface FileRoutesByTo {
   '/$locale': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
-  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
   '/api/storefront/checkouts': typeof ApiStorefrontCheckoutsRoute
   '/api/storefront/status': typeof ApiStorefrontStatusRoute
   '/$locale/checkout': typeof LocaleCheckoutIndexRoute
@@ -207,7 +190,6 @@ export interface FileRoutesById {
   '/404': typeof R404Route
   '/error': typeof ErrorRoute
   '/llms.txt': typeof LlmsDottxtRoute
-  '/mcp': typeof McpRoute
   '/openapi.json': typeof OpenapiDotjsonRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -219,7 +201,6 @@ export interface FileRoutesById {
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
-  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
   '/api/storefront/checkouts': typeof ApiStorefrontCheckoutsRoute
   '/api/storefront/status': typeof ApiStorefrontStatusRoute
   '/$locale/checkout/': typeof LocaleCheckoutIndexRoute
@@ -234,7 +215,6 @@ export interface FileRouteTypes {
     | '/404'
     | '/error'
     | '/llms.txt'
-    | '/mcp'
     | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -246,7 +226,6 @@ export interface FileRouteTypes {
     | '/$locale/'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
-    | '/.well-known/oauth-protected-resource/mcp'
     | '/api/storefront/checkouts'
     | '/api/storefront/status'
     | '/$locale/checkout/'
@@ -258,7 +237,6 @@ export interface FileRouteTypes {
     | '/404'
     | '/error'
     | '/llms.txt'
-    | '/mcp'
     | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -270,7 +248,6 @@ export interface FileRouteTypes {
     | '/$locale'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
-    | '/.well-known/oauth-protected-resource/mcp'
     | '/api/storefront/checkouts'
     | '/api/storefront/status'
     | '/$locale/checkout'
@@ -283,7 +260,6 @@ export interface FileRouteTypes {
     | '/404'
     | '/error'
     | '/llms.txt'
-    | '/mcp'
     | '/openapi.json'
     | '/robots.txt'
     | '/sitemap.xml'
@@ -295,7 +271,6 @@ export interface FileRouteTypes {
     | '/$locale/'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
-    | '/.well-known/oauth-protected-resource/mcp'
     | '/api/storefront/checkouts'
     | '/api/storefront/status'
     | '/$locale/checkout/'
@@ -309,7 +284,6 @@ export interface RootRouteChildren {
   R404Route: typeof R404Route
   ErrorRoute: typeof ErrorRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
-  McpRoute: typeof McpRoute
   OpenapiDotjsonRoute: typeof OpenapiDotjsonRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -317,7 +291,6 @@ export interface RootRouteChildren {
   ApiStorefrontRoute: typeof ApiStorefrontRouteWithChildren
   ApiWaitlistRoute: typeof ApiWaitlistRoute
   McpServerCardRoute: typeof McpServerCardRoute
-  DotwellKnownOauthProtectedResourceMcpRoute: typeof DotwellKnownOauthProtectedResourceMcpRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -355,13 +328,6 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/openapi.json': {
@@ -455,13 +421,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleWaitlistSuccessRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
-    '/.well-known/oauth-protected-resource/mcp': {
-      id: '/.well-known/oauth-protected-resource/mcp'
-      path: '/.well-known/oauth-protected-resource/mcp'
-      fullPath: '/.well-known/oauth-protected-resource/mcp'
-      preLoaderRoute: typeof DotwellKnownOauthProtectedResourceMcpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/storefront/checkouts': {
       id: '/api/storefront/checkouts'
       path: '/checkouts'
@@ -530,7 +489,6 @@ const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   ErrorRoute: ErrorRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
-  McpRoute: McpRoute,
   OpenapiDotjsonRoute: OpenapiDotjsonRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -538,8 +496,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiStorefrontRoute: ApiStorefrontRouteWithChildren,
   ApiWaitlistRoute: ApiWaitlistRoute,
   McpServerCardRoute: McpServerCardRoute,
-  DotwellKnownOauthProtectedResourceMcpRoute:
-    DotwellKnownOauthProtectedResourceMcpRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

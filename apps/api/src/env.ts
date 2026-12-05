@@ -7,7 +7,8 @@ export interface Env extends ServerConfig {
 	DB: D1Database
 	FILES: R2Bucket
 	ALLOWED_ORIGINS: string
-	AUTH_URL: string
+	API_URL: string
+	DASHBOARD_URL: string
 	SITE_URL: string
 	BETTER_AUTH_SECRET: string
 	STRIPE_SECRET_KEY?: string

@@ -12,7 +12,7 @@ import type { Env } from './env'
 const otpLifetimeMinutes = 5
 export const workspaceScope = 'workspace'
 const connectorScopes = [workspaceScope, 'offline_access']
-export const mcpResource = (env: Env) => new URL('/mcp', env.SITE_URL).href
+export const mcpResource = (env: Env) => new URL('/mcp', env.API_URL).href
 
 export function createAuth(env: Env) {
 	return betterAuth({
@@ -22,7 +22,7 @@ export function createAuth(env: Env) {
 			schema,
 		}),
 		secret: env.BETTER_AUTH_SECRET,
-		baseURL: env.AUTH_URL,
+		baseURL: env.API_URL,
 		trustedOrigins: trustedOrigins(env.ALLOWED_ORIGINS),
 		user: { modelName: 'users' },
 		session: {
@@ -59,8 +59,8 @@ export function createAuth(env: Env) {
 			}),
 			jwt({ disableSettingJwtHeader: true }),
 			mcp({
-				loginPage: '/login',
-				consentPage: '/connect',
+				loginPage: new URL('/login', env.DASHBOARD_URL).href,
+				consentPage: new URL('/connect', env.DASHBOARD_URL).href,
 				resource: mcpResource(env),
 				scopes: connectorScopes,
 				grantTypes: ['authorization_code', 'refresh_token'],
@@ -84,7 +84,7 @@ export function createAuth(env: Env) {
 			defaultCookieAttributes: {
 				httpOnly: true,
 				sameSite: 'lax',
-				secure: env.AUTH_URL.startsWith('https:'),
+				secure: env.API_URL.startsWith('https:'),
 			},
 		},
 	})

@@ -1,3 +1,10 @@
+resource "cloudflare_workers_custom_domain" "template_api" {
+  account_id = var.cloudflare_account_id
+  zone_id    = data.cloudflare_zone.leitware.zone_id
+  hostname   = "api.devtemplate.leitware.com"
+  service    = "starter-showcase-18d8b58f"
+}
+
 resource "cloudflare_pages_domain" "template_dashboard" {
   account_id   = var.cloudflare_account_id
   project_name = "starter-showcase-18d8b58f-dashboard"
