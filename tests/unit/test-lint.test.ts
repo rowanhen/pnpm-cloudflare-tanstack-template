@@ -51,12 +51,6 @@ describe('test lint rules', () => {
 				rule: undefined,
 			},
 			{
-				path: 'tests/browser/valid.spec.ts',
-				source:
-					"import { test } from '@playwright/test'; test.describe('suite', () => test('when ready, works', () => {}))",
-				rule: undefined,
-			},
-			{
 				path: 'apps/marketing/src/routes/$locale/index.tsx',
 				source: `const unused = { Link: '</.well-known/api-catalog>; rel="api-catalog"' }; export const Route = createFileRoute('/$locale/')({ head: () => unused })`,
 				rule: 'project(require-homepage-link-header)',

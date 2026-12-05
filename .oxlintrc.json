@@ -50,6 +50,10 @@
 	},
 	"overrides": [
 		{
+			"files": ["apps/*/src/**/*"],
+			"rules": { "project/no-direct-posthog-imports": "error" }
+		},
+		{
 			"files": ["apps/marketing/src/routes/$locale/index.tsx"],
 			"rules": { "project/require-homepage-link-header": "error" }
 		},

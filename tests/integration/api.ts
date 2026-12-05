@@ -37,7 +37,12 @@ export async function testApi(
 	let todoId, keyId
 	const files = ['e2e-file.txt', 'e2e-binary.bin', 'e2e-empty.txt']
 	try {
-		assert.equal((await unauth('/api/todos')).status, 401)
+		const unauthorized = await unauth('/api/todos')
+		assert.equal(unauthorized.status, 401)
+		assert.deepEqual(await unauthorized.json(), {
+			code: 'unauthorized',
+			error: 'Sign in to continue',
+		})
 		assert.equal((await unauth('/api/keys')).status, 401)
 		assert.equal((await unauth('/api/files')).status, 401)
 		const me = await request('/api/me')
