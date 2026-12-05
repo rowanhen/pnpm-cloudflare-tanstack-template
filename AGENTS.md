@@ -26,3 +26,7 @@
 - Avoid unrelated changes and accidental inclusion of existing local work.
 - Avoid inaccessible controls, unclear navigation and unnecessary interface complexity.
 - Avoid comments that restate code instead of explaining constraints or decisions.
+
+## Terraform
+
+Project infrastructure and state instructions live in [infra/cloud](infra/cloud/README.md).
