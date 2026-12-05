@@ -1,8 +1,12 @@
+import { FileUploadLimit, fileNamePattern } from '@workspace/contracts/values'
 import {
 	Button,
 	Empty,
 	Input,
 	DropZone,
+	Field,
+	FieldDescription,
+	FieldError,
 	Label,
 	Checkbox,
 	Alert,
@@ -20,6 +24,8 @@ import { uploadFile, downloadFile, deleteFile } from '../generated/files'
 import { ApiKeys } from '../lib/api-keys'
 import { Billing } from '../components/billing'
 import { useSignOut, useWorkspace } from '../hooks/use-workspace'
+
+const maxFileMiB = FileUploadLimit / (1024 * 1024)
 
 export const Route = createFileRoute('/')({
 	beforeLoad: async () => {
@@ -123,7 +129,7 @@ function DashboardHomePage() {
 						{todos.data?.todos.length === 0 && <Empty title="No todos yet." />}
 					</div>
 				</PageSection>
-				<PageSection title="Files" description="Up to 5 MiB per file.">
+				<PageSection title="Files" description={`Up to ${maxFileMiB} MiB per file.`}>
 					<div className="flex min-w-0 flex-col gap-6">
 						<form
 							className="space-y-3"
@@ -139,14 +145,15 @@ function DashboardHomePage() {
 									)
 							}}
 						>
-							<div className="flex min-w-0 flex-col gap-2">
+							<Field invalid={!!fileError}>
 								<DropZone
 									prompt="Upload a file"
 									value={file ? [file] : []}
-									maxSize={5 * 1024 * 1024}
+									maxSize={FileUploadLimit}
+									maxFiles={1}
 									disabled={busy}
 									validate={(candidate) =>
-										/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,199}$/.test(candidate.name)
+										fileNamePattern.test(candidate.name)
 											? null
 											: 'Use a 1–200 character filename with letters, numbers, dots, underscores or hyphens.'
 									}
@@ -159,18 +166,19 @@ function DashboardHomePage() {
 										const reason = rejected?.reasons[0]
 										setFileError(
 											reason === 'file-too-large'
-												? 'Files must be 5 MiB or smaller.'
+												? `Files must be ${maxFileMiB} MiB or smaller.`
 												: reason === 'too-many-files'
 													? 'Choose one file at a time.'
 													: (reason ?? 'File rejected.'),
 										)
 									}}
 								/>
-								{fileError && <Alert type="negative">{fileError}</Alert>}
-								<Typography as="p" variant="caption-100" className="text-content-secondary">
-									Filenames: letters, numbers, . _ - only. Matching names replace existing files.
-								</Typography>
-							</div>
+								{fileError && <FieldError role="alert">{fileError}</FieldError>}
+								<FieldDescription>
+									Start filenames with a letter or number. Dots, underscores and hyphens are also
+									allowed. Matching names replace existing files.
+								</FieldDescription>
+							</Field>
 							<Button
 								disabled={busy || !file}
 								type="submit"

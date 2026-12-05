@@ -1,3 +1,4 @@
+import { ThemeSwitch } from './theme'
 import { LinkButton } from './link-button'
 import { Typography } from '@leitware/composables'
 
@@ -23,11 +24,14 @@ export function AppShell({
 					<LinkButton variant="ghost" aria-label={APP_NAME} to="/">
 						{APP_NAME}
 					</LinkButton>
-					{actions && (
-						<nav aria-label="Workspace navigation" className="flex items-center gap-3">
-							{actions}
-						</nav>
-					)}
+					<div className="flex flex-wrap items-center gap-3">
+						<ThemeSwitch />
+						{actions && (
+							<nav aria-label="Workspace navigation" className="flex items-center gap-3">
+								{actions}
+							</nav>
+						)}
+					</div>
 				</header>
 				<main className="py-12 sm:py-16">
 					<div className="flex min-w-0 flex-col gap-10">

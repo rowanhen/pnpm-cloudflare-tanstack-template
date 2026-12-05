@@ -1,3 +1,4 @@
+import { AppTheme } from '@workspace/shared/components/theme'
 import { ogImageMeta } from '@workspace/shared/lib/og-images'
 import { APP_NAME } from '@workspace/shared/project'
 import { marketingImages } from '../lib/og-images'
@@ -55,12 +56,12 @@ function RootComponent({ children }: { children: ReactNode }) {
 	const requestedLocale = pathname.split('/')[1] ?? ''
 	const locale = isSupportedLocale(requestedLocale) ? requestedLocale : defaultLocale
 	return (
-		<html lang={locale}>
+		<html suppressHydrationWarning lang={locale}>
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				{children}
+				<AppTheme>{children}</AppTheme>
 				<Analytics config={analyticsConfig} pathname={pathname} />
 				<Scripts />
 			</body>

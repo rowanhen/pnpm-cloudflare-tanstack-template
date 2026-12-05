@@ -19,3 +19,4 @@ export const AcceptedEmailData = O.sendTestEmail.responses[202].fields.email
 export const FileInfoData = O.listFiles.responses[200].fields.files.value
 
 export const FileUploadLimit = O.uploadFile.maxBodyBytes
+export { uploadFilePathKeyRegExp as fileNamePattern } from './generated/files.effect'
