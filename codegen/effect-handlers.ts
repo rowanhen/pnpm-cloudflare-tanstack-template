@@ -60,12 +60,23 @@ const adapter = (spec: GeneratorVerbOptions['originalOperation'], context: Conte
 			? 'apiKeyEffectHandler'
 			: 'publicEffectHandler'
 }
+function keyScopes(context: ContextSpec) {
+	const schema = context.spec.components?.schemas?.KeyScope
+	const values = schema && resolveSchema(schema, context).enum
+	if (
+		!Array.isArray(values) ||
+		!values.length ||
+		!values.every((value) => typeof value === 'string')
+	)
+		throw new Error('KeyScope must define a non-empty string enum')
+	return values
+}
 function operationContract(operation: GeneratorVerbOptions, context: ContextSpec) {
 	const { operationId: id, originalOperation: spec, pathRoute, verb } = operation
 	const name = typeName(operation)
 	const security = securityOf(spec, context)
 	const scope = spec['x-api-key-scope']
-	if (security === 'apiKey' && scope !== 'todos:read' && scope !== 'summary:read')
+	if (security === 'apiKey' && (typeof scope !== 'string' || !keyScopes(context).includes(scope)))
 		throw new Error(`${id}: declare a supported x-api-key-scope`)
 	const parameters = [
 		...(context.spec.paths?.[pathRoute]?.parameters ?? []),
@@ -177,7 +188,7 @@ export const ${id} = {
  operationId: '${id}', method: '${verb.toUpperCase()}', path: ${JSON.stringify(pathRoute)},
  security: '${security}', requireOrigin: ${security === 'session' || (security === 'public' && spec['x-require-origin'] !== false)}, scope: ${JSON.stringify(scope ?? null)},
  query: ${JSON.stringify(query)}, headers: ${JSON.stringify(parameters.filter((p) => p.in === 'header').map((p) => p.name.toLowerCase()))},
- hasBody: ${Boolean(spec.requestBody)}, bodyKind: '${bodyKind}', maxBodyBytes: ${maxBodyBytes},
+ bodyKind: '${bodyKind}', maxBodyBytes: ${maxBodyBytes},
  binaryStatuses: ${JSON.stringify(binaryStatuses)}, emptyStatuses: ${JSON.stringify(emptyStatuses)},
  input: S.Struct({${input.join(',')}}),
  responses: {${schemas.join(',')}}, errorCodes: {${errorCodes.join(',')}},
@@ -202,6 +213,12 @@ export const effectHandlers: OutputClientFunc = (clients) => ({
 	extraFiles: async (operations, output, context) => {
 		const groups = featureGroups(operations)
 		const files = [
+			{
+				path: resolve(dirname(output.target), 'key-scopes.ts'),
+				content: `${header}export const keyScopes = ${JSON.stringify(keyScopes(context))} as const
+export type KeyScope = (typeof keyScopes)[number]
+`,
+			},
 			{
 				path: resolve(dirname(output.target), 'operations.ts'),
 				content: `${header}

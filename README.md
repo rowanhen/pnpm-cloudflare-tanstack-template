@@ -8,19 +8,19 @@ The tracked root `.env.store` contains **dotenvx-encrypted settings** for local,
 
 ## Run locally
 
-Install [Node.js 26.14.0](https://nodejs.org/en/download) and [Git](https://git-scm.com/downloads), then run:
+Install [Git](https://git-scm.com/downloads) and [Node Version Manager](https://github.com/nvm-sh/nvm), then run:
 
 ```bash
 git clone https://github.com/rowanhen/pnpm-cloudflare-tanstack-template.git my-project
 cd my-project
 nvm install
 nvm use
-npm install --global pnpm@12.26.0
+npm install --global "$(node -p "require('./package.json').packageManager")"
 pnpm install
 pnpm dev
 ```
 
-The repository pins Node 26.14.0 in `.nvmrc` and pnpm 12.26.0 in `package.json`. `pnpm install` also installs the pinned Node runtime for project scripts. The `nvm` commands use [Node Version Manager](https://github.com/nvm-sh/nvm); if you install Node directly, use the pinned version and skip those two commands. Run commands from the repository root. Leave `pnpm dev` running and open:
+The repository pins Node in `.nvmrc` and pnpm in the `packageManager` field of `package.json`. If you install [Node.js](https://nodejs.org/en/download) directly, use the version in `.nvmrc` and skip the two `nvm` commands. Run commands from the repository root. Leave `pnpm dev` running and open:
 
 | App       | Local address                    | What works first                                    |
 | --------- | -------------------------------- | --------------------------------------------------- |

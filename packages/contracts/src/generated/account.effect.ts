@@ -52,7 +52,6 @@ export const getMe = {
 	scope: null,
 	query: [],
 	headers: [],
-	hasBody: false,
 	bodyKind: 'none',
 	maxBodyBytes: 16384,
 	binaryStatuses: [],

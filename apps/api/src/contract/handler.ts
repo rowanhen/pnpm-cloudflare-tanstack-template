@@ -111,7 +111,7 @@ function boundary<O extends Operation, R>(
 							),
 						}
 					: {}),
-				...(operation.hasBody
+				...(operation.bodyKind !== 'none'
 					? {
 							body:
 								operation.bodyKind === 'json'
