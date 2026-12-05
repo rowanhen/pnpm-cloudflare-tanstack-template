@@ -19,8 +19,8 @@ export default {
 	features: [
 		{
 			tag: 'Better Auth',
-			title: 'Google sign-in',
-			description: 'Google auth, sessions and a protected dashboard.',
+			title: 'Email code sign-in',
+			description: 'Email code sign-in, sessions and a protected dashboard.',
 		},
 		{
 			tag: 'D1 + Drizzle',
@@ -60,7 +60,7 @@ export default {
 		notFound: '404 page',
 		error: 'Error page',
 	},
-	providerNote: 'Google, Stripe, email and PostHog need provider setup.',
+	providerNote: 'Stripe, email and PostHog need provider setup.',
 	waitlistTitle: 'Try the waitlist',
 	testsTitle: 'Run the tests',
 	testsDescription: 'pnpm check runs lint, formatting, unit and API tests, type checks and builds.',

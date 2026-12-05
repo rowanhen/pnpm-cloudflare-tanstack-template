@@ -89,9 +89,9 @@ describe('project scripts', () => {
 		assert.ifError(second.error)
 		assert.equal(second.status, 0, second.stdout + second.stderr)
 		assert.equal(await readFile(devVarsPath, 'utf8'), devVars)
-		const withCredentials = run({ GOOGLE_CLIENT_ID: 'local-client-id' })
+		const withCredentials = run({ EMAIL_FROM: 'login@example.test' })
 		assert.equal(withCredentials.status, 0, withCredentials.stdout + withCredentials.stderr)
-		assert.match(await readFile(devVarsPath, 'utf8'), /GOOGLE_CLIENT_ID="local-client-id"/)
+		assert.match(await readFile(devVarsPath, 'utf8'), /EMAIL_FROM="login@example.test"/)
 		const withoutCredentials = run()
 		assert.equal(
 			withoutCredentials.status,

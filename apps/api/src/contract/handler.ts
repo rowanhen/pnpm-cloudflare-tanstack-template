@@ -7,6 +7,7 @@ import { contractError, contractResponse, decodeResponse } from '@workspace/cont
 import { database } from '@workspace/data/client'
 import type { Context as HonoContext, Handler as HonoHandler } from 'hono'
 import { createAuth } from '../auth'
+import type { User } from '@workspace/contracts'
 import type { Env } from '../env'
 import { HttpError, readJson, readBody } from '../http'
 import { ApiRequest, PublicApiRequest, ApiKeyRequest } from './context'
@@ -16,7 +17,8 @@ import { isApplicationError } from '../errors'
 import { failureResponse } from './errors'
 import type { ApiFailure } from './context'
 
-type ApiContext = HonoContext<{ Bindings: Env }>
+export type ApiBindings = { Bindings: Env; Variables: { mcpUser?: User } }
+type ApiContext = HonoContext<ApiBindings>
 
 export const effectHandler = <O extends Operation>(
 	operation: O,
@@ -24,17 +26,19 @@ export const effectHandler = <O extends Operation>(
 ) =>
 	boundary(operation, handler, async (c) => {
 		if (!c.env.BETTER_AUTH_SECRET) throw new HttpError(503, 'Authentication is not configured')
-		const session = await createAuth(c.env).api.getSession({ headers: c.req.raw.headers })
-		if (!session) throw new HttpError(401, 'Sign in to continue')
+		const user =
+			c.get('mcpUser') ??
+			(await createAuth(c.env).api.getSession({ headers: c.req.raw.headers }))?.user
+		if (!user) throw new HttpError(401, 'Sign in to continue')
 		return Context.make(ApiRequest, {
 			db: database(c.env.DB),
-			userId: session.user.id,
+			userId: user.id,
 			user: {
-				id: session.user.id,
-				name: session.user.name,
-				email: session.user.email,
-				emailVerified: session.user.emailVerified,
-				image: session.user.image ?? null,
+				id: user.id,
+				name: user.name,
+				email: user.email,
+				emailVerified: user.emailVerified,
+				image: user.image ?? null,
 			},
 			request: c.req.raw,
 			env: c.env,
@@ -89,7 +93,7 @@ function boundary<O extends Operation, R>(
 	operation: O,
 	handler: Handler<O, R, ApiFailure>,
 	context: (c: ApiContext) => Promise<Context.Context<R>>,
-): HonoHandler<{ Bindings: Env }> {
+): HonoHandler<ApiBindings> {
 	return async (c) => {
 		try {
 			const services = await context(c)
@@ -167,9 +171,6 @@ function boundary<O extends Operation, R>(
 
 // Hono dispatches HEAD through GET. Preserve explicit generated HEAD implementations.
 export const headAware =
-	(
-		get: HonoHandler<{ Bindings: Env }>,
-		head: () => HonoHandler<{ Bindings: Env }>,
-	): HonoHandler<{ Bindings: Env }> =>
+	(get: HonoHandler<ApiBindings>, head: () => HonoHandler<ApiBindings>): HonoHandler<ApiBindings> =>
 	(c, next) =>
 		c.req.method === 'HEAD' ? head()(c, next) : get(c, next)

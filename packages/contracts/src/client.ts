@@ -13,6 +13,25 @@ export class TransportError extends Error {}
 export class ContractViolation extends Error {}
 export type ErrorType<T> = ApiError<T> | TransportError | ContractViolation
 
+export async function readContractResponse(
+	operation: NonNullable<ReturnType<typeof findOperation>>,
+	response: Response,
+) {
+	let data: unknown
+	try {
+		const empty = operation.emptyStatuses.includes(response.status)
+		const binary = operation.binaryStatuses.includes(response.status)
+		if (!empty && !binary && !response.headers.get('content-type')?.includes('application/json'))
+			throw new Error('Expected a JSON response')
+		const body: unknown = empty ? undefined : binary ? await response.blob() : await response.json()
+
+		data = decodeResponse(operation, response.status, body)
+	} catch (cause) {
+		throw new ContractViolation('The API response does not match its contract', { cause })
+	}
+	return { data, status: response.status, headers: response.headers }
+}
+
 export function createContractFetch(
 	transport: (url: string, options?: RequestInit) => Promise<Response>,
 	onUnauthorized?: () => void,
@@ -29,27 +48,13 @@ export function createContractFetch(
 		if (!operation) throw new ContractViolation('No contract for this request')
 		let response: Response
 		try {
-			response = await transport(url, { ...options, credentials: 'same-origin' })
+			const init = { ...options, credentials: 'same-origin' as const }
+			response = await transport(url, init)
 		} catch (cause) {
 			throw new TransportError('Unable to reach the API', { cause })
 		}
-		let data: unknown
-		try {
-			const empty = operation.emptyStatuses.includes(response.status)
-			const binary = operation.binaryStatuses.includes(response.status)
-			if (!empty && !binary && !response.headers.get('content-type')?.includes('application/json'))
-				throw new Error('Expected a JSON response')
-			const body: unknown = empty
-				? undefined
-				: binary
-					? await response.blob()
-					: await response.json()
-
-			data = decodeResponse(operation, response.status, body)
-		} catch (cause) {
-			throw new ContractViolation('The API response does not match its contract', { cause })
-		}
-		const envelope = { data, status: response.status, headers: response.headers }
+		const envelope = await readContractResponse(operation, response)
+		const { data } = envelope
 		if (!response.ok) {
 			if (!metadata?.errorResponses.some((error) => error.status === response.status))
 				throw new ContractViolation(`Undeclared API error status ${response.status}`)

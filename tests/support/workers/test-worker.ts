@@ -16,7 +16,7 @@ globalThis.fetch = (input, init) => {
 	return originalFetch(input, init)
 }
 export default {
-	fetch(request: Request, env: TestEnv, ctx: ExecutionContext) {
+	async fetch(request: Request, env: TestEnv, ctx: ExecutionContext) {
 		fixtureOrigin = env.STRIPE_FIXTURE_URL
 		if (request.headers.has('x-test-observability')) {
 			env = {
@@ -50,6 +50,28 @@ export default {
 			env = { ...env, STRIPE_DEMO_PRICE_ID: undefined }
 		if (request.headers.get('x-test-email-disabled') === 'true')
 			env = { ...env, EMAIL_FROM: undefined }
+		if (
+			new URL(request.url).pathname === '/api/auth/email-otp/send-verification-otp' &&
+			request.headers.has('x-test-inbox')
+		) {
+			let text = ''
+			const response = await worker.fetch(
+				request,
+				{
+					...env,
+					EMAIL: {
+						send: async (mail) => {
+							if ('text' in mail && typeof mail.text === 'string') text = mail.text
+							return { messageId: 'test-message' }
+						},
+					},
+				},
+				ctx,
+			)
+			const result = new Response(response.body, response)
+			result.headers.set('x-test-inbox', text)
+			return result
+		}
 		return worker.fetch(request, env, ctx)
 	},
 } satisfies ExportedHandler<TestEnv>

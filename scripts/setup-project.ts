@@ -51,10 +51,8 @@ for (const [app, initialConfig] of [
 console.log(`Initialized project as "${projectName}".`)
 console.log('Next steps:')
 console.log('1. pnpm install')
-console.log(
-	'2. pnpm dev (waitlist works locally; add Google OAuth credentials for dashboard login)',
-)
-console.log('3. Customize marketing copy/SEO and follow README.md for Google and Cloudflare setup')
+console.log('2. pnpm dev (read sign-in codes in Wrangler Local Explorer)')
+console.log('3. Customize marketing copy/SEO and follow README.md for Cloudflare setup')
 
 async function promptForName() {
 	const rl = createInterface({ input, output })

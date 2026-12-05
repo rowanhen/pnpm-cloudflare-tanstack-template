@@ -8,6 +8,9 @@
 import { Schema as S } from 'effect'
 
 import type { Handler, InputOf, SuccessOf, FailureOf } from '../operation'
+/**
+ * List the signed-in user's most recent todos, newest first. Use the returned IDs to read or update individual todos.
+ */
 export const listTodos200ResponseTodosMax = 100
 
 export const listTodos200ResponseTodosItemTitleMin = 1
@@ -89,6 +92,9 @@ export type ListTodosInput = InputOf<typeof listTodos>
 export type ListTodosSuccess = SuccessOf<typeof listTodos>
 export type ListTodosFailure = FailureOf<typeof listTodos>
 export type ListTodosHandler<R = never, E = never> = Handler<typeof listTodos, R, E>
+/**
+ * Create an incomplete todo with the supplied title. Returns the new todo and its ID.
+ */
 export const createTodoBodyTitleMin = 1
 export const createTodoBodyTitleMax = 200
 
@@ -193,6 +199,9 @@ export type CreateTodoInput = InputOf<typeof createTodo>
 export type CreateTodoSuccess = SuccessOf<typeof createTodo>
 export type CreateTodoFailure = FailureOf<typeof createTodo>
 export type CreateTodoHandler<R = never, E = never> = Handler<typeof createTodo, R, E>
+/**
+ * Read one of the signed-in user's todos by ID, including its title and completion status.
+ */
 export const getTodoPathIdMin = 1
 export const getTodoPathIdMax = 200
 
@@ -284,6 +293,9 @@ export type GetTodoInput = InputOf<typeof getTodo>
 export type GetTodoSuccess = SuccessOf<typeof getTodo>
 export type GetTodoFailure = FailureOf<typeof getTodo>
 export type GetTodoHandler<R = never, E = never> = Handler<typeof getTodo, R, E>
+/**
+ * Change the title or completion status of a todo by ID. Supply only the fields to change. Returns the updated todo.
+ */
 export const updateTodoPathIdMin = 1
 export const updateTodoPathIdMax = 200
 
@@ -405,6 +417,9 @@ export type UpdateTodoInput = InputOf<typeof updateTodo>
 export type UpdateTodoSuccess = SuccessOf<typeof updateTodo>
 export type UpdateTodoFailure = FailureOf<typeof updateTodo>
 export type UpdateTodoHandler<R = never, E = never> = Handler<typeof updateTodo, R, E>
+/**
+ * Permanently delete one of the signed-in user's todos by ID. Success returns an empty response.
+ */
 export const deleteTodoPathIdMin = 1
 export const deleteTodoPathIdMax = 200
 

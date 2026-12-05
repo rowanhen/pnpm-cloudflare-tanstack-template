@@ -28,6 +28,7 @@ import { Route as LocaleCheckoutIndexRouteImport } from './routes/$locale/checko
 import { Route as LocaleCheckoutCompleteRouteImport } from './routes/$locale/checkout/complete'
 import { Route as LocalePrivacyIndexRouteImport } from './routes/$locale/privacy/index'
 import { Route as LocaleWaitlistSuccessRouteImport } from './routes/$locale/waitlist/success'
+import { Route as DotwellKnownOauthProtectedResourceMcpRouteImport } from './routes/[.]well-known.oauth-protected-resource.mcp'
 import { Route as ApiStorefrontCheckoutsRouteImport } from './routes/api/storefront/checkouts'
 import { Route as ApiStorefrontStatusRouteImport } from './routes/api/storefront/status'
 import { Route as LocaleGuidesGettingStartedIndexRouteImport } from './routes/$locale/guides/getting-started/index'
@@ -127,6 +128,12 @@ const LocaleWaitlistSuccessRoute = LocaleWaitlistSuccessRouteImport.update({
   path: '/waitlist/success',
   getParentRoute: () => LocaleRouteRoute,
 } as any)
+const DotwellKnownOauthProtectedResourceMcpRoute =
+  DotwellKnownOauthProtectedResourceMcpRouteImport.update({
+    id: '/.well-known/oauth-protected-resource/mcp',
+    path: '/.well-known/oauth-protected-resource/mcp',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiStorefrontCheckoutsRoute = ApiStorefrontCheckoutsRouteImport.update({
   id: '/checkouts',
   path: '/checkouts',
@@ -162,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
+  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
   '/api/storefront/checkouts': typeof ApiStorefrontCheckoutsRoute
   '/api/storefront/status': typeof ApiStorefrontStatusRoute
   '/$locale/checkout/': typeof LocaleCheckoutIndexRoute
@@ -185,6 +193,7 @@ export interface FileRoutesByTo {
   '/$locale': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
+  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
   '/api/storefront/checkouts': typeof ApiStorefrontCheckoutsRoute
   '/api/storefront/status': typeof ApiStorefrontStatusRoute
   '/$locale/checkout': typeof LocaleCheckoutIndexRoute
@@ -210,6 +219,7 @@ export interface FileRoutesById {
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/checkout/complete': typeof LocaleCheckoutCompleteRoute
   '/$locale/waitlist/success': typeof LocaleWaitlistSuccessRoute
+  '/.well-known/oauth-protected-resource/mcp': typeof DotwellKnownOauthProtectedResourceMcpRoute
   '/api/storefront/checkouts': typeof ApiStorefrontCheckoutsRoute
   '/api/storefront/status': typeof ApiStorefrontStatusRoute
   '/$locale/checkout/': typeof LocaleCheckoutIndexRoute
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/$locale/'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
+    | '/.well-known/oauth-protected-resource/mcp'
     | '/api/storefront/checkouts'
     | '/api/storefront/status'
     | '/$locale/checkout/'
@@ -259,6 +270,7 @@ export interface FileRouteTypes {
     | '/$locale'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
+    | '/.well-known/oauth-protected-resource/mcp'
     | '/api/storefront/checkouts'
     | '/api/storefront/status'
     | '/$locale/checkout'
@@ -283,6 +295,7 @@ export interface FileRouteTypes {
     | '/$locale/'
     | '/$locale/checkout/complete'
     | '/$locale/waitlist/success'
+    | '/.well-known/oauth-protected-resource/mcp'
     | '/api/storefront/checkouts'
     | '/api/storefront/status'
     | '/$locale/checkout/'
@@ -304,6 +317,7 @@ export interface RootRouteChildren {
   ApiStorefrontRoute: typeof ApiStorefrontRouteWithChildren
   ApiWaitlistRoute: typeof ApiWaitlistRoute
   McpServerCardRoute: typeof McpServerCardRoute
+  DotwellKnownOauthProtectedResourceMcpRoute: typeof DotwellKnownOauthProtectedResourceMcpRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -441,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleWaitlistSuccessRouteImport
       parentRoute: typeof LocaleRouteRoute
     }
+    '/.well-known/oauth-protected-resource/mcp': {
+      id: '/.well-known/oauth-protected-resource/mcp'
+      path: '/.well-known/oauth-protected-resource/mcp'
+      fullPath: '/.well-known/oauth-protected-resource/mcp'
+      preLoaderRoute: typeof DotwellKnownOauthProtectedResourceMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/storefront/checkouts': {
       id: '/api/storefront/checkouts'
       path: '/checkouts'
@@ -517,6 +538,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiStorefrontRoute: ApiStorefrontRouteWithChildren,
   ApiWaitlistRoute: ApiWaitlistRoute,
   McpServerCardRoute: McpServerCardRoute,
+  DotwellKnownOauthProtectedResourceMcpRoute:
+    DotwellKnownOauthProtectedResourceMcpRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

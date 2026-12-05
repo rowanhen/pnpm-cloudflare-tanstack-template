@@ -138,6 +138,9 @@ export const getListTodosUrl = () => {
 	return `/api/todos`
 }
 
+/**
+ * List the signed-in user's most recent todos, newest first. Use the returned IDs to read or update individual todos.
+ */
 export const listTodos = async (
 	options?: Parameters<typeof contractFetch>[1],
 ): Promise<listTodosResponseSuccess> => {
@@ -187,6 +190,7 @@ export const getListTodosQueryOptions = <
 export type ListTodosQueryResult = NonNullable<Awaited<ReturnType<typeof listTodos>>>
 export type ListTodosQueryError = ErrorType<listTodosResponseError>
 
+/** List the signed-in user's most recent todos, newest first. Use the returned IDs to read or update individual todos. */
 export function useListTodos<
 	TData = Awaited<ReturnType<typeof listTodos>>,
 	TError = ErrorType<listTodosResponseError>,
@@ -205,6 +209,7 @@ export function useListTodos<
 	},
 	queryClient?: QueryClient,
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** List the signed-in user's most recent todos, newest first. Use the returned IDs to read or update individual todos. */
 export function useListTodos<
 	TData = Awaited<ReturnType<typeof listTodos>>,
 	TError = ErrorType<listTodosResponseError>,
@@ -223,6 +228,7 @@ export function useListTodos<
 	},
 	queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** List the signed-in user's most recent todos, newest first. Use the returned IDs to read or update individual todos. */
 export function useListTodos<
 	TData = Awaited<ReturnType<typeof listTodos>>,
 	TError = ErrorType<listTodosResponseError>,
@@ -233,6 +239,7 @@ export function useListTodos<
 	},
 	queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** List the signed-in user's most recent todos, newest first. Use the returned IDs to read or update individual todos. */
 export function useListTodos<
 	TData = Awaited<ReturnType<typeof listTodos>>,
 	TError = ErrorType<listTodosResponseError>,
@@ -311,6 +318,9 @@ export const getCreateTodoUrl = () => {
 	return `/api/todos`
 }
 
+/**
+ * Create an incomplete todo with the supplied title. Returns the new todo and its ID.
+ */
 export const createTodo = async (
 	createTodoInput: CreateTodoInput,
 	options?: Parameters<typeof contractFetch>[1],
@@ -380,6 +390,7 @@ export type CreateTodoMutationBody = CreateTodoInput
 export type CreateTodoMutationError = ErrorType<createTodoResponseError>
 export type CreateTodoMutationVariables = { data: CreateTodoInput }
 
+/** Create an incomplete todo with the supplied title. Returns the new todo and its ID. */
 export const useCreateTodo = <TError = ErrorType<createTodoResponseError>, TContext = unknown>(
 	options?: {
 		mutation?: UseMutationOptions<
@@ -452,6 +463,9 @@ export const getGetTodoUrl = (id: string) => {
 	return `/api/todos/${encodeURIComponent(String(id))}`
 }
 
+/**
+ * Read one of the signed-in user's todos by ID, including its title and completion status.
+ */
 export const getTodo = async (
 	id: string,
 	options?: Parameters<typeof contractFetch>[1],
@@ -509,6 +523,7 @@ export const getGetTodoQueryOptions = <
 export type GetTodoQueryResult = NonNullable<Awaited<ReturnType<typeof getTodo>>>
 export type GetTodoQueryError = ErrorType<getTodoResponseError>
 
+/** Read one of the signed-in user's todos by ID, including its title and completion status. */
 export function useGetTodo<
 	TData = Awaited<ReturnType<typeof getTodo>>,
 	TError = ErrorType<getTodoResponseError>,
@@ -528,6 +543,7 @@ export function useGetTodo<
 	},
 	queryClient?: QueryClient,
 ): DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** Read one of the signed-in user's todos by ID, including its title and completion status. */
 export function useGetTodo<
 	TData = Awaited<ReturnType<typeof getTodo>>,
 	TError = ErrorType<getTodoResponseError>,
@@ -547,6 +563,7 @@ export function useGetTodo<
 	},
 	queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** Read one of the signed-in user's todos by ID, including its title and completion status. */
 export function useGetTodo<
 	TData = Awaited<ReturnType<typeof getTodo>>,
 	TError = ErrorType<getTodoResponseError>,
@@ -558,6 +575,7 @@ export function useGetTodo<
 	},
 	queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** Read one of the signed-in user's todos by ID, including its title and completion status. */
 export function useGetTodo<
 	TData = Awaited<ReturnType<typeof getTodo>>,
 	TError = ErrorType<getTodoResponseError>,
@@ -643,6 +661,9 @@ export const getUpdateTodoUrl = (id: string) => {
 	return `/api/todos/${encodeURIComponent(String(id))}`
 }
 
+/**
+ * Change the title or completion status of a todo by ID. Supply only the fields to change. Returns the updated todo.
+ */
 export const updateTodo = async (
 	id: string,
 	updateTodoInput: UpdateTodoInput,
@@ -714,6 +735,7 @@ export type UpdateTodoMutationBody = UpdateTodoInput
 export type UpdateTodoMutationError = ErrorType<updateTodoResponseError>
 export type UpdateTodoMutationVariables = { id: string; data: UpdateTodoInput }
 
+/** Change the title or completion status of a todo by ID. Supply only the fields to change. Returns the updated todo. */
 export const useUpdateTodo = <TError = ErrorType<updateTodoResponseError>, TContext = unknown>(
 	options?: {
 		mutation?: UseMutationOptions<
@@ -786,6 +808,9 @@ export const getDeleteTodoUrl = (id: string) => {
 	return `/api/todos/${encodeURIComponent(String(id))}`
 }
 
+/**
+ * Permanently delete one of the signed-in user's todos by ID. Success returns an empty response.
+ */
 export const deleteTodo = async (
 	id: string,
 	options?: Parameters<typeof contractFetch>[1],
@@ -852,6 +877,7 @@ export type DeleteTodoMutationResult = NonNullable<Awaited<ReturnType<typeof del
 export type DeleteTodoMutationError = ErrorType<deleteTodoResponseError>
 export type DeleteTodoMutationVariables = { id: string }
 
+/** Permanently delete one of the signed-in user's todos by ID. Success returns an empty response. */
 export const useDeleteTodo = <TError = ErrorType<deleteTodoResponseError>, TContext = unknown>(
 	options?: {
 		mutation?: UseMutationOptions<

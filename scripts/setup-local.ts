@@ -19,8 +19,7 @@ local.BETTER_AUTH_SECRET =
 	parseEnv(existing).BETTER_AUTH_SECRET ||
 	randomBytes(32).toString('hex')
 for (const key of [
-	'GOOGLE_CLIENT_ID',
-	'GOOGLE_CLIENT_SECRET',
+	'EMAIL_FROM',
 	'STRIPE_SECRET_KEY',
 	'STRIPE_PUBLISHABLE_KEY',
 	'STRIPE_PRICE_ID',

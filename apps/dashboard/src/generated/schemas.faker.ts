@@ -149,7 +149,6 @@ export const getUpdateTodoInputMock = (
 })
 
 export const getAppConfigMock = (overrideResponse: Partial<AppConfig> = {}): AppConfig => ({
-	googleEnabled: faker.datatype.boolean(),
 	checkoutEnabled: faker.datatype.boolean(),
 	emailEnabled: faker.datatype.boolean(),
 	...overrideResponse,

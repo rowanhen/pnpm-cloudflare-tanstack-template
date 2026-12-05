@@ -10,15 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as CheckoutSuccessRouteImport } from './routes/checkout/success'
 import { Route as CreditsIndexRouteImport } from './routes/credits/index'
 import { Route as ErrorIndexRouteImport } from './routes/error/index'
 import { Route as LoginIndexRouteImport } from './routes/login/index'
+import { Route as DotwellKnownOauthAuthorizationServerApiAuthRouteImport } from './routes/[.]well-known.oauth-authorization-server.api.auth'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConnectRoute = ConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSplatRoute = ApiSplatRouteImport.update({
@@ -46,55 +53,86 @@ const LoginIndexRoute = LoginIndexRouteImport.update({
   path: '/login/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DotwellKnownOauthAuthorizationServerApiAuthRoute =
+  DotwellKnownOauthAuthorizationServerApiAuthRouteImport.update({
+    id: '/.well-known/oauth-authorization-server/api/auth',
+    path: '/.well-known/oauth-authorization-server/api/auth',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/connect': typeof ConnectRoute
   '/api/$': typeof ApiSplatRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/credits/': typeof CreditsIndexRoute
   '/error/': typeof ErrorIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/.well-known/oauth-authorization-server/api/auth': typeof DotwellKnownOauthAuthorizationServerApiAuthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/connect': typeof ConnectRoute
   '/api/$': typeof ApiSplatRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/credits': typeof CreditsIndexRoute
   '/error': typeof ErrorIndexRoute
   '/login': typeof LoginIndexRoute
+  '/.well-known/oauth-authorization-server/api/auth': typeof DotwellKnownOauthAuthorizationServerApiAuthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/connect': typeof ConnectRoute
   '/api/$': typeof ApiSplatRoute
   '/checkout/success': typeof CheckoutSuccessRoute
   '/credits/': typeof CreditsIndexRoute
   '/error/': typeof ErrorIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/.well-known/oauth-authorization-server/api/auth': typeof DotwellKnownOauthAuthorizationServerApiAuthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/api/$' | '/checkout/success' | '/credits/' | '/error/' | '/login/'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/$' | '/checkout/success' | '/credits' | '/error' | '/login'
-  id:
-    | '__root__'
     | '/'
+    | '/connect'
     | '/api/$'
     | '/checkout/success'
     | '/credits/'
     | '/error/'
     | '/login/'
+    | '/.well-known/oauth-authorization-server/api/auth'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/connect'
+    | '/api/$'
+    | '/checkout/success'
+    | '/credits'
+    | '/error'
+    | '/login'
+    | '/.well-known/oauth-authorization-server/api/auth'
+  id:
+    | '__root__'
+    | '/'
+    | '/connect'
+    | '/api/$'
+    | '/checkout/success'
+    | '/credits/'
+    | '/error/'
+    | '/login/'
+    | '/.well-known/oauth-authorization-server/api/auth'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConnectRoute: typeof ConnectRoute
   ApiSplatRoute: typeof ApiSplatRoute
   CheckoutSuccessRoute: typeof CheckoutSuccessRoute
   CreditsIndexRoute: typeof CreditsIndexRoute
   ErrorIndexRoute: typeof ErrorIndexRoute
   LoginIndexRoute: typeof LoginIndexRoute
+  DotwellKnownOauthAuthorizationServerApiAuthRoute: typeof DotwellKnownOauthAuthorizationServerApiAuthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/connect': {
+      id: '/connect'
+      path: '/connect'
+      fullPath: '/connect'
+      preLoaderRoute: typeof ConnectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/$': {
@@ -141,16 +186,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/oauth-authorization-server/api/auth': {
+      id: '/.well-known/oauth-authorization-server/api/auth'
+      path: '/.well-known/oauth-authorization-server/api/auth'
+      fullPath: '/.well-known/oauth-authorization-server/api/auth'
+      preLoaderRoute: typeof DotwellKnownOauthAuthorizationServerApiAuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConnectRoute: ConnectRoute,
   ApiSplatRoute: ApiSplatRoute,
   CheckoutSuccessRoute: CheckoutSuccessRoute,
   CreditsIndexRoute: CreditsIndexRoute,
   ErrorIndexRoute: ErrorIndexRoute,
   LoginIndexRoute: LoginIndexRoute,
+  DotwellKnownOauthAuthorizationServerApiAuthRoute:
+    DotwellKnownOauthAuthorizationServerApiAuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

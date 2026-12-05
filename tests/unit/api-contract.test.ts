@@ -19,6 +19,7 @@ async function fixture() {
 		'tsconfig.json',
 		'.oxfmtrc.json',
 		'apps/api/tsconfig.json',
+		'apps/api/src/mcp/dispatch.ts',
 		'apps/dashboard/src/lib/contract-fetch.ts',
 		'apps/marketing/src/lib/contract-fetch.ts',
 	]) {
@@ -33,6 +34,7 @@ async function generatedFiles(directory: string) {
 	const files: Record<string, string> = {}
 	for (const folder of [
 		'apps/api/src/generated',
+		'apps/api/src/mcp/generated',
 		'packages/contracts/src/generated',
 		'apps/dashboard/src/generated',
 		'apps/marketing/src/generated',
@@ -79,7 +81,7 @@ describe('API generation', () => {
 			'/api/products/{id}': {
 				get: {
 					operationId: 'getProduct',
-					tags: ['products'],
+					tags: ['products', 'mcp'],
 					security: [{ session: [] }],
 					parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
 					responses: {
@@ -159,7 +161,15 @@ describe('API generation', () => {
 		}
 		await write(entry, JSON.stringify(contract))
 		await write('packages/contracts/openapi/features/products.json', JSON.stringify(productFeature))
+		const todoFile = 'packages/contracts/openapi/features/todos.json'
+		const todos = JSON.parse(await read(todoFile))
+		todos.paths['/api/todos/{id}'].delete.tags = ['todos']
+		await write(todoFile, JSON.stringify(todos))
 		generate()
+		const tools = await read('apps/api/src/mcp/generated/server.ts')
+		assert.match(tools, /tools\.getProduct =/)
+		assert.doesNotMatch(tools, /tools\.deleteTodo =/)
+		assert.match(await read('apps/api/src/generated/todos.handlers.ts'), /deleteTodo/)
 		assert.match(await read('apps/api/src/generated/storefront.handlers.ts'), /publicEffectHandler/)
 		assert.doesNotMatch(
 			await read('apps/api/src/generated/todos.handlers.ts'),

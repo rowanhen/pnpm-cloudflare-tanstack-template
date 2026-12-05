@@ -1,3 +1,4 @@
+import { exportMcpFactory } from './codegen/mcp.ts'
 import { defineConfig } from 'orval'
 import { readFile, writeFile } from 'node:fs/promises'
 import { effectHandlers, effectHono, removeUnusedEffectModels } from './codegen/effect-handlers.ts'
@@ -22,6 +23,23 @@ const input = {
 }
 
 export default defineConfig({
+	mcp: {
+		input: { ...input, filters: { tags: ['mcp'], mode: 'include' } },
+		hooks: { afterAllFilesWrite: exportMcpFactory },
+		output: {
+			client: 'mcp',
+			tsconfig: './apps/api/tsconfig.json',
+			mode: 'single',
+			target: './apps/api/src/mcp/generated/handlers.ts',
+			schemas: './apps/api/src/mcp/generated/models',
+			clean: ['./apps/api/src/mcp/generated'],
+			urlEncodeParameters: true,
+			formatter: 'oxfmt',
+			override: {
+				mutator: { path: './apps/api/src/mcp/dispatch.ts', name: 'toolFetch' },
+			},
+		},
+	},
 	server: {
 		input,
 		output: {

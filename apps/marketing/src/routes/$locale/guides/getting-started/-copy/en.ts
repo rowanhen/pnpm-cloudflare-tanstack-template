@@ -12,7 +12,7 @@ export default {
 	],
 	providersTitle: 'Connect providers',
 	providersDescription:
-		'Google sign-in, Stripe, email and PostHog require provider configuration. Follow the repository setup guide before deploying.',
+		'Stripe, email delivery and PostHog require provider configuration. Follow the repository setup guide before deploying.',
 	nextStepsLabel: 'Next steps',
 	setupLinkLabel: 'Setup & deployment',
 }

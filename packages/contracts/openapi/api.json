@@ -78,7 +78,8 @@
 			"session": {
 				"type": "apiKey",
 				"in": "cookie",
-				"name": "better-auth.session_token"
+				"name": "__Secure-starter.session_token",
+				"description": "Better Auth session cookie. Local HTTP development uses starter.session_token."
 			},
 			"apiKey": {
 				"type": "http",

@@ -5,7 +5,7 @@ export const repository = 'https://github.com/rowanhen/pnpm-cloudflare-tanstack-
 export const site = {
 	name: import.meta.env.VITE_SITE_NAME ?? APP_NAME,
 	description:
-		'A TypeScript starter with Google auth, D1, R2, Stripe, API keys and email. Clone it, configure it, and build your next idea.',
+		'A TypeScript starter with Email code sign-in, D1, R2, Stripe, API keys and email. Clone it, configure it, and build your next idea.',
 	url: (import.meta.env.VITE_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
 	dashboard: import.meta.env.VITE_DASHBOARD_URL ?? 'http://localhost:3001',
 }

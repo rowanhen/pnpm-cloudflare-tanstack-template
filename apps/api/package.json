@@ -16,6 +16,8 @@
 		"wrangler": "^4.171.0"
 	},
 	"dependencies": {
+		"@better-auth/mcp": "1.7.29",
+		"@modelcontextprotocol/server": "2.4.0",
 		"@workspace/contracts": "workspace:*",
 		"@workspace/data": "workspace:*",
 		"@workspace/observability": "workspace:*",
@@ -24,6 +26,7 @@
 		"drizzle-orm": "0.45.4",
 		"effect": "4.2.0",
 		"hono": "4.13.23",
-		"stripe": "^23.2.0"
+		"stripe": "^23.2.0",
+		"zod": "4.6.7"
 	}
 }

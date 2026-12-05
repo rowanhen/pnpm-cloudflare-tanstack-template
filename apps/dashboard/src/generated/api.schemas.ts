@@ -127,7 +127,6 @@ export interface UpdateTodoInput {
 }
 
 export interface AppConfig {
-	googleEnabled: boolean
 	checkoutEnabled: boolean
 	emailEnabled: boolean
 }

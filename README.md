@@ -1,6 +1,6 @@
 # pnpm-cloudflare-tanstack-template
 
-A TypeScript starter with a waitlist website, Google sign-in, a private dashboard and a REST API on Cloudflare. Uses TanStack Start, Drizzle, D1, R2 and Composables v6. Both frontends load the Kumo preset from `@leitware/composables/presets/kumo.css` through `packages/shared/src/styles.css`.
+A TypeScript starter with a waitlist website, email code sign-in, a private dashboard and a REST API on Cloudflare. Uses TanStack Start, Drizzle, D1, R2 and Composables v6. Both frontends load the Kumo preset from `@leitware/composables/presets/kumo.css` through `packages/shared/src/styles.css`.
 
 [Live example](https://devtemplate.leitware.com) · [Beginner setup](docs/getting-started.md) · [Integration verification](docs/verification.md)
 
@@ -25,22 +25,22 @@ The repository pins Node in `.nvmrc` and pnpm in the `packageManager` field of `
 | App       | Local address                    | What works first                                    |
 | --------- | -------------------------------- | --------------------------------------------------- |
 | Marketing | http://localhost:3000            | Waitlist, guest test checkout, public pages and SEO |
-| Dashboard | http://localhost:3001            | Sign-in page; Google setup unlocks private examples |
+| Dashboard | http://localhost:3001            | Email code sign-in and private workspace            |
 | API       | http://localhost:8787/api/health | Worker REST API and local D1/R2 storage             |
 
-Local D1 and R2 need no Cloudflare account. `pnpm dev` creates local secrets and applies migrations. No provider keys are bundled. Google, Stripe, PostHog and email each need their own setup; an unavailable provider does not stop the waitlist from saving.
+Local D1 and R2 need no Cloudflare account. `pnpm dev` creates local secrets and applies migrations. No provider keys are bundled. Stripe, PostHog and email each need their own setup; an unavailable provider does not stop the waitlist from saving.
 
 ## Examples
 
-- Google login, D1 users/sessions and a protected dashboard.
+- Email code login, D1 users/sessions and a protected dashboard.
 - Private todos, file uploads/downloads, scoped API keys and rate limits.
 - Public Stripe **test** products and guest checkout on marketing; authenticated credit checkout and one-credit API requests in the dashboard.
-- Optional Cloudflare email and consent-based PostHog analytics, masked replay and error reporting.
+- Cloudflare email and consent-based PostHog analytics, masked replay and error reporting.
 - Waitlist success, verified checkout status, custom 404/error pages and marketing SEO.
 
 Start with the [step-by-step guide](docs/getting-started.md). The [verification guide](docs/verification.md) separates tested application behavior from live provider checks and records the maintained demo's remaining setup.
 
-For account credentials, local payments, Google callbacks and a repeatable new-project workflow, follow [Connect the providers](docs/provider-setup.md).
+For account credentials, local payments, email delivery and a repeatable new-project workflow, follow [Connect the providers](docs/provider-setup.md).
 
 ## Test and deploy
 
@@ -60,17 +60,16 @@ CI runs lint, Vitest unit and Worker integration tests, type checks and builds. 
 
 ## Guides
 
-| Task                                              | Guide                                               |
-| ------------------------------------------------- | --------------------------------------------------- |
-| Project structure and adding typed API features   | [One-page architecture guide](docs/architecture.md) |
-| First project, pages and deployment               | [Getting started](docs/getting-started.md)          |
-| Google client, callback URLs and sign-in problems | [Google sign-in](docs/google-sign-in.md)            |
-| Test cards, custom checkout and webhooks          | [Payments](docs/payments.md)                        |
-| Charge credits for a private REST endpoint        | [Pay per request](docs/pay-per-request.md)          |
-| D1 types, migrations and Cloudflare email         | [Data and email](docs/data-and-email.md)            |
-| Analytics, session replay and API errors          | [PostHog](docs/observability.md)                    |
-| Agent workflow and provider access                | [Agent setup](docs/agent-setup.md)                  |
-| Component conventions, folders and REST routes    | [Code and API reference](docs/reference.md)         |
+| Task                                            | Guide                                               |
+| ----------------------------------------------- | --------------------------------------------------- |
+| Project structure and adding typed API features | [One-page architecture guide](docs/architecture.md) |
+| First project, pages and deployment             | [Getting started](docs/getting-started.md)          |
+| Test cards, custom checkout and webhooks        | [Payments](docs/payments.md)                        |
+| Charge credits for a private REST endpoint      | [Pay per request](docs/pay-per-request.md)          |
+| D1 types, migrations and Cloudflare email       | [Data and email](docs/data-and-email.md)            |
+| Analytics, session replay and API errors        | [PostHog](docs/observability.md)                    |
+| Agent workflow and provider access              | [Agent setup](docs/agent-setup.md)                  |
+| Component conventions, folders and REST routes  | [Code and API reference](docs/reference.md)         |
 
 Start with the [one-page structure guide](docs/architecture.md). The [detailed API walkthrough](docs/api-architecture.md) explains the OpenAPI → Orval → Hono + Effect flow used by every application endpoint, with todos as the smallest example. Better Auth retains its provider-owned OAuth/session protocol. Add or edit feature contracts, run `pnpm api:generate`, and implement the typed entry points; routes, clients, hooks, and mocks are generated automatically.
 
@@ -79,3 +78,11 @@ Application code, scripts and tests are TypeScript; OpenAPI and Wrangler configu
 After editing the Drizzle schema, run `pnpm --filter @workspace/data exec drizzle-kit generate` and review the generated SQL before applying it with `pnpm db:migrate`.
 
 Storage starts with one D1 database containing all application tables, one typed client and one migration history. See [database setup and boundaries](docs/databases.md).
+
+## Email sign-in and remote MCP
+
+Run `pnpm dev`, open the dashboard login, and enter an email address. In local development, read the six-digit code under Email sending in [Wrangler Local Explorer](http://localhost:8787/cdn-cgi/local/explorer). For production, configure the Worker's `EMAIL` binding and set `EMAIL_FROM` to a sender on a verified Cloudflare Email Service domain.
+
+Set `AUTH_URL` to the dashboard origin and `SITE_URL` to the marketing origin. Include both in `ALLOWED_ORIGINS`. Apply the D1 migrations before starting the Worker. In a remote MCP client that supports OAuth dynamic client registration, connect to `<SITE_URL>/mcp`. Sign in on the dashboard and approve the connection once. The `workspace` grant covers every enabled tool for that user.
+
+To publish an operation as an MCP tool, keep its feature tag first and append `mcp` (for example, `"tags": ["todos", "mcp"]`). Give the operation a description that explains its purpose, result and side effects. Orval derives the tool name from the operation ID, schemas from the contract, and behavioral hints from the HTTP method. Run `pnpm api:generate` after changing the contract. The generated tools support listing, creating, reading, updating and deleting the signed-in user's todos. The contract's API description supplies the MCP server instructions. For HTTP operations, omit `security` to inherit the session requirement, use `"security": []` for public access, or use the existing named scheme for API keys or signed Stripe webhooks.

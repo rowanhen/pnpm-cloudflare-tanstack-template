@@ -2,6 +2,7 @@
 const pages = new Set([
 	'/',
 	'/login',
+	'/connect',
 	'/checkout',
 	'/checkout/success',
 	'/checkout/complete',
@@ -11,6 +12,9 @@ const pages = new Set([
 	'/error',
 ])
 const endpoints = new Set([
+	'/mcp',
+	'/.well-known/oauth-protected-resource/mcp',
+	'/.well-known/oauth-authorization-server/api/auth',
 	'/api/health',
 	'/api/config',
 	'/api/me',
