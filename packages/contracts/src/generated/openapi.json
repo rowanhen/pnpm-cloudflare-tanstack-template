@@ -9,7 +9,8 @@
 		"/api/todos": {
 			"get": {
 				"operationId": "listTodos",
-				"tags": ["todos"],
+				"description": "List the signed-in user's most recent todos, newest first. Use the returned IDs to read or update individual todos.",
+				"tags": ["todos", "mcp"],
 				"responses": {
 					"200": {
 						"description": "Success",
@@ -75,7 +76,8 @@
 			},
 			"post": {
 				"operationId": "createTodo",
-				"tags": ["todos"],
+				"description": "Create an incomplete todo with the supplied title. Returns the new todo and its ID.",
+				"tags": ["todos", "mcp"],
 				"responses": {
 					"201": {
 						"description": "Success",
@@ -185,7 +187,8 @@
 			],
 			"get": {
 				"operationId": "getTodo",
-				"tags": ["todos"],
+				"description": "Read one of the signed-in user's todos by ID, including its title and completion status.",
+				"tags": ["todos", "mcp"],
 				"responses": {
 					"200": {
 						"description": "Success",
@@ -261,7 +264,8 @@
 			},
 			"patch": {
 				"operationId": "updateTodo",
-				"tags": ["todos"],
+				"description": "Change the title or completion status of a todo by ID. Supply only the fields to change. Returns the updated todo.",
+				"tags": ["todos", "mcp"],
 				"responses": {
 					"200": {
 						"description": "Success",
@@ -367,7 +371,8 @@
 			},
 			"delete": {
 				"operationId": "deleteTodo",
-				"tags": ["todos"],
+				"description": "Permanently delete one of the signed-in user's todos by ID. Success returns an empty response.",
+				"tags": ["todos", "mcp"],
 				"responses": {
 					"204": {
 						"description": "Deleted"
@@ -2958,7 +2963,8 @@
 			"session": {
 				"type": "apiKey",
 				"in": "cookie",
-				"name": "better-auth.session_token"
+				"name": "__Secure-starter.session_token",
+				"description": "Better Auth session cookie. Local HTTP development uses starter.session_token."
 			},
 			"apiKey": {
 				"type": "http",
@@ -3347,9 +3353,6 @@
 				"type": "object",
 				"additionalProperties": false,
 				"properties": {
-					"googleEnabled": {
-						"type": "boolean"
-					},
 					"checkoutEnabled": {
 						"type": "boolean"
 					},
@@ -3357,7 +3360,7 @@
 						"type": "boolean"
 					}
 				},
-				"required": ["googleEnabled", "checkoutEnabled", "emailEnabled"]
+				"required": ["checkoutEnabled", "emailEnabled"]
 			},
 			"User": {
 				"type": "object",

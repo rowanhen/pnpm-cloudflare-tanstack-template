@@ -16,7 +16,6 @@ export const getGetHealthResponseMock = (
 export const getGetConfigResponseMock = (
 	overrideResponse: Partial<Extract<AppConfig, object>> = {},
 ): AppConfig => ({
-	googleEnabled: faker.datatype.boolean(),
 	checkoutEnabled: faker.datatype.boolean(),
 	emailEnabled: faker.datatype.boolean(),
 	...overrideResponse,

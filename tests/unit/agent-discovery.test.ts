@@ -204,7 +204,7 @@ describe('homepage representations', () => {
 		const response = await GET({ params: { locale: 'en' }, request, next: html })
 		expect(response.status).toBe(200)
 		expect(response.headers.get('Content-Type')).toMatch(/^text\/markdown\b/i)
-		expect(await response.text()).toContain('### Google sign-in')
+		expect(await response.text()).toContain('### Email code sign-in')
 		const browser = await GET({
 			params: { locale: 'en' },
 			request: new Request(request.url),

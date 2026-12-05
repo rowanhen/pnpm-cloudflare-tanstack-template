@@ -2,21 +2,24 @@ import { trustedOrigins } from './origins'
 import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { database } from '@workspace/data/client'
-import {
-	users,
-	sessions,
-	accounts,
-	verifications,
-	auth_rate_limits,
-} from '@workspace/data/identity'
+import * as schema from '@workspace/data/schema'
+import { emailOTP, jwt } from 'better-auth/plugins'
+import { mcp } from '@better-auth/mcp'
+import { APIError } from 'better-auth/api'
+import { emailEnabled } from './runtime/configuration'
 import type { Env } from './env'
+
+const otpLifetimeMinutes = 5
+export const workspaceScope = 'workspace'
+const connectorScopes = [workspaceScope, 'offline_access']
+export const mcpResource = (env: Env) => new URL('/mcp', env.SITE_URL).href
 
 export function createAuth(env: Env) {
 	return betterAuth({
 		appName: 'Cloudflare Starter',
 		database: drizzleAdapter(database(env.DB), {
 			provider: 'sqlite',
-			schema: { users, sessions, accounts, verifications, auth_rate_limits },
+			schema,
 		}),
 		secret: env.BETTER_AUTH_SECRET,
 		baseURL: env.AUTH_URL,
@@ -28,25 +31,44 @@ export function createAuth(env: Env) {
 			updateAge: 60 * 60 * 24,
 			cookieCache: { enabled: false },
 		},
-		account: {
-			modelName: 'accounts',
-			encryptOAuthTokens: true,
-			accountLinking: { enabled: false },
-			storeStateStrategy: 'database',
-		},
-		verification: { modelName: 'verifications' },
+		account: { modelName: 'accounts', accountLinking: { enabled: false } },
+		verification: { modelName: 'verifications', storeInDatabase: true },
 		emailAndPassword: { enabled: false },
-		socialProviders:
-			env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
-				? {
-						google: {
-							clientId: env.GOOGLE_CLIENT_ID,
-							clientSecret: env.GOOGLE_CLIENT_SECRET,
-							prompt: 'select_account',
-							accessType: 'online',
-						},
+		disabledPaths: ['/token'],
+		plugins: [
+			emailOTP({
+				storeOTP: 'hashed',
+				expiresIn: otpLifetimeMinutes * 60,
+				async sendVerificationOTP({ email, otp, type }) {
+					if (type !== 'sign-in') throw new APIError('BAD_REQUEST')
+					if (!emailEnabled(env) || !env.EMAIL || !env.EMAIL_FROM)
+						throw new APIError('SERVICE_UNAVAILABLE', { message: 'Email sign-in is unavailable' })
+					try {
+						await env.EMAIL.send({
+							from: env.EMAIL_FROM,
+							to: email,
+							subject: 'Your sign-in code',
+							text: `Your sign-in code is ${otp}. It expires in ${otpLifetimeMinutes} minutes.`,
+						})
+					} catch {
+						throw new APIError('SERVICE_UNAVAILABLE', {
+							message: 'Email delivery could not be confirmed',
+						})
 					}
-				: {},
+				},
+			}),
+			jwt({ disableSettingJwtHeader: true }),
+			mcp({
+				loginPage: '/login',
+				consentPage: '/connect',
+				resource: mcpResource(env),
+				scopes: connectorScopes,
+				grantTypes: ['authorization_code', 'refresh_token'],
+				allowDynamicClientRegistration: true,
+				allowUnauthenticatedClientRegistration: true,
+				clientRegistrationDefaultScopes: connectorScopes,
+			}),
+		],
 		rateLimit: {
 			enabled: true,
 			storage: 'database',

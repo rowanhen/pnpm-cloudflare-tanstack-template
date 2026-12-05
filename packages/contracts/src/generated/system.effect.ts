@@ -72,7 +72,6 @@ export type GetHealthSuccess = SuccessOf<typeof getHealth>
 export type GetHealthFailure = FailureOf<typeof getHealth>
 export type GetHealthHandler<R = never, E = never> = Handler<typeof getHealth, R, E>
 export const GetConfig200Response = S.Struct({
-	googleEnabled: S.Boolean,
 	checkoutEnabled: S.Boolean,
 	emailEnabled: S.Boolean,
 })

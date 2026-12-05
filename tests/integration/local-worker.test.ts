@@ -5,6 +5,7 @@ import { testStorefront } from './storefront.ts'
 import { testObservability } from './observability.ts'
 import { testEmail } from './email.ts'
 import { localWorker, type LocalWorker } from '../support/local-worker.ts'
+import { testMcpConnection } from './mcp.ts'
 import { testApi } from './api.ts'
 import { testMetering } from './metering.ts'
 import { testCheckout } from './checkout.ts'
@@ -20,6 +21,9 @@ describe('local Worker integration', () => {
 
 	test('when API requests cross the Worker boundary, auth and storage rules hold', async () => {
 		await testApi(worker.base, worker.fixture.cookies, worker.proxySecret)
+	})
+	test('when a connector signs in with email OTP, one grant enables the generated workspace tools', async () => {
+		await testMcpConnection(worker.base, worker.fixture.cookies[1])
 	})
 	test('when stored todos violate invariants, errors stay isolated', async () => {
 		await testTodoStorage(worker)

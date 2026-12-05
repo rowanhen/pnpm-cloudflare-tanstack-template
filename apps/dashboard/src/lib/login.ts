@@ -3,18 +3,11 @@ import { checkoutSessionId } from '@workspace/shared/lib/checkout-session-id'
 export function loginSearch(search: Record<string, unknown>): {
 	next?: 'credits' | 'checkout-success'
 	session_id?: string
-	error?: 'cancelled' | 'failed'
 } {
 	return {
 		next: search.next === 'credits' || search.next === 'checkout-success' ? search.next : undefined,
 		session_id:
 			search.next === 'checkout-success' ? checkoutSessionId(search.session_id) : undefined,
-		error:
-			typeof search.error === 'string'
-				? search.error === 'access_denied' || search.error === 'cancelled'
-					? 'cancelled'
-					: 'failed'
-				: undefined,
 	}
 }
 

@@ -82,9 +82,6 @@
 				"type": "object",
 				"additionalProperties": false,
 				"properties": {
-					"googleEnabled": {
-						"type": "boolean"
-					},
 					"checkoutEnabled": {
 						"type": "boolean"
 					},
@@ -92,7 +89,7 @@
 						"type": "boolean"
 					}
 				},
-				"required": ["googleEnabled", "checkoutEnabled", "emailEnabled"]
+				"required": ["checkoutEnabled", "emailEnabled"]
 			}
 		}
 	}

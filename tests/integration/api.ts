@@ -16,12 +16,7 @@ export async function waitForApi(base: string, child?: Pick<ChildProcess, 'exitC
 	throw new Error(`API did not become ready: ${base}`)
 }
 
-export async function testApi(
-	base: string,
-	cookies: string[],
-	proxySecret: string,
-	authOrigin = 'http://localhost:3001',
-) {
+export async function testApi(base: string, cookies: string[], proxySecret: string) {
 	const request = (path: string, init: TestRequestInit = {}, user = 0) =>
 		fetch(`${base}${path}`, {
 			...init,
@@ -53,30 +48,7 @@ export async function testApi(
 			401,
 		)
 		assert.equal((await unauth('/api/me', { headers: { Cookie: cookies[2] } })).status, 401)
-		const invalidCallback = await unauth('/api/auth/callback/google?code=invalid&state=invalid', {
-			redirect: 'manual',
-		})
-		assert.equal(invalidCallback.status, 302)
-		assert.match(invalidCallback.headers.get('location') ?? '', /error=/)
-		const oauth = await request('/api/auth/sign-in/social', {
-			method: 'POST',
-			...body({ provider: 'google', callbackURL: 'http://localhost:3001/' }),
-		})
-		assert.equal(oauth.status, 200, await oauth.clone().text())
-		const authUrl = new URL((await oauth.json()).url)
-		assert.equal(authUrl.origin, 'https://accounts.google.com')
-		assert.equal(authUrl.searchParams.get('redirect_uri'), `${authOrigin}/api/auth/callback/google`)
-		assert.ok(authUrl.searchParams.get('state'))
-		assert.ok(authUrl.searchParams.get('code_challenge'))
-		assert.equal(
-			(
-				await request('/api/auth/sign-in/social', {
-					method: 'POST',
-					...body({ provider: 'google', callbackURL: 'https://evil.example/' }),
-				})
-			).status,
-			403,
-		)
+
 		assert.equal(
 			(
 				await request('/api/auth/sign-up/email', {
@@ -86,9 +58,7 @@ export async function testApi(
 			).status,
 			400,
 		)
-		console.log(
-			'PASS auth: signed sessions, expiry, tampering, invalid callback, Google OAuth/PKCE initiation, redirect validation, password signup disabled',
-		)
+		console.log('PASS auth: signed sessions, expiry, tampering, password signup disabled')
 		let response = await request('/api/todos', {
 			method: 'POST',
 			...body({ title: 'Private todo' }),

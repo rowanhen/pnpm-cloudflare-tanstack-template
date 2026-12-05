@@ -26,5 +26,4 @@ export const storefrontSettings = (env: Env) =>
 export const publicConfiguration = (env: Env) => ({
 	emailEnabled: emailEnabled(env),
 	checkoutEnabled: checkoutSettings(env).enabled,
-	googleEnabled: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
 })

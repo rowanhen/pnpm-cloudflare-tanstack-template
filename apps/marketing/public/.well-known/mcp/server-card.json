@@ -1,6 +1,6 @@
 {
 	"serverInfo": {
-		"name": "io.github.rowanhen/starter-api-guide",
+		"name": "workspaceAPIServer",
 		"version": "1.0.0"
 	},
 	"transport": {
@@ -8,6 +8,7 @@
 		"endpoint": "/mcp"
 	},
 	"capabilities": {
-		"resources": {}
+		"resources": {},
+		"tools": {}
 	}
 }

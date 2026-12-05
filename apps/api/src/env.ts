@@ -10,8 +10,6 @@ export interface Env extends ServerConfig {
 	AUTH_URL: string
 	SITE_URL: string
 	BETTER_AUTH_SECRET: string
-	GOOGLE_CLIENT_ID?: string
-	GOOGLE_CLIENT_SECRET?: string
 	STRIPE_SECRET_KEY?: string
 	STRIPE_PUBLISHABLE_KEY?: string
 	STRIPE_PRICE_ID?: string

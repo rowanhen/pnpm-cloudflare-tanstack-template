@@ -9,7 +9,7 @@ export const Route = createFileRoute('/mcp_/server-card')({
 					{
 						$schema: 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json',
 						...card.serverInfo,
-						description: 'Read the OpenAPI contract for the starter API.',
+						description: 'Connect your workspace to manage your todos and read the API contract.',
 						remotes: [
 							{
 								type: card.transport.type,
