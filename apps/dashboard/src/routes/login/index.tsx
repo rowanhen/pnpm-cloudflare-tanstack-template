@@ -1,4 +1,4 @@
-import { Alert, Button, OTPInput } from '@leitware/composables'
+import { Alert, Button, Field, FieldLabel, Input, OTPInput } from '@leitware/composables'
 import { AppShell, appTitle, useHydrated } from '@workspace/shared'
 import { useState } from 'react'
 import { createFileRoute, redirect } from '@tanstack/react-router'
@@ -65,10 +65,10 @@ function LoginPage() {
 						/>
 					</>
 				) : (
-					<label>
-						Email address
-						<input
-							className="block w-full rounded border p-2"
+					<Field>
+						<FieldLabel htmlFor="login-email">Email address</FieldLabel>
+						<Input
+							id="login-email"
 							required
 							type="email"
 							autoComplete="email"
@@ -76,7 +76,7 @@ function LoginPage() {
 							onChange={(event) => setEmail(event.target.value)}
 							disabled={!hydrated || busy}
 						/>
-					</label>
+					</Field>
 				)}
 				<Button
 					type="submit"
