@@ -1,4 +1,5 @@
 import type { Effect, Schema } from 'effect'
+import type { KeyScope } from './generated/key-scopes'
 
 export interface Operation {
 	readonly operationId: string
@@ -6,14 +7,13 @@ export interface Operation {
 	readonly path: string
 	readonly requireOrigin: boolean
 	readonly security: 'session' | 'public' | 'apiKey' | 'stripe'
-	readonly scope: 'todos:read' | 'summary:read' | null
+	readonly scope: KeyScope | null
 	readonly query: readonly { readonly name: string; readonly type: string }[]
 	readonly headers: readonly string[]
 	readonly bodyKind: 'none' | 'json' | 'binary' | 'raw'
 	readonly maxBodyBytes: number
 	readonly binaryStatuses: readonly number[]
 	readonly emptyStatuses: readonly number[]
-	readonly hasBody: boolean
 	readonly input: Schema.Codec<unknown>
 	readonly responses: Readonly<Record<number, Schema.Codec<unknown>>>
 	readonly errorCodes: Readonly<Record<number, string>>

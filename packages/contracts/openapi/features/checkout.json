@@ -161,8 +161,7 @@
 								"type": "string"
 							},
 							"description": {
-								"type": "string",
-								"nullable": true
+								"type": ["string", "null"]
 							},
 							"amount": {
 								"type": "integer"
@@ -187,16 +186,14 @@
 				"additionalProperties": false,
 				"properties": {
 					"clientSecret": {
-						"type": "string",
-						"nullable": true
+						"type": ["string", "null"]
 					},
 					"sessionId": {
 						"type": "string"
 					},
 					"status": {
-						"type": "string",
-						"enum": ["open", "complete", "expired"],
-						"nullable": true
+						"type": ["string", "null"],
+						"enum": ["open", "complete", "expired", null]
 					}
 				},
 				"required": ["clientSecret", "sessionId", "status"]
@@ -229,9 +226,8 @@
 						"required": ["id", "amount", "currency", "credits", "status"]
 					},
 					"checkoutStatus": {
-						"type": "string",
-						"enum": ["open", "complete", "expired"],
-						"nullable": true
+						"type": ["string", "null"],
+						"enum": ["open", "complete", "expired", null]
 					}
 				},
 				"required": ["order", "checkoutStatus"]

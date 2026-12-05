@@ -9,11 +9,12 @@ import { Effect, Schema as S } from 'effect'
 
 import type { Handler, InputOf, SuccessOf, FailureOf } from '../operation'
 export const listFilesQueryLimitDefault = 100
+export const listFilesQueryLimitMin = 1
 export const listFilesQueryLimitMax = 1000
 
 export const ListFilesQueryParams = S.Struct({
 	limit: S.Number.check(
-		S.isGreaterThanOrEqualTo(1),
+		S.isGreaterThanOrEqualTo(listFilesQueryLimitMin),
 		S.isLessThanOrEqualTo(listFilesQueryLimitMax),
 	).pipe(S.withDecodingDefaultType(Effect.succeed(listFilesQueryLimitDefault))),
 	cursor: S.optional(S.String),
@@ -70,7 +71,6 @@ export const listFiles = {
 		{ name: 'cursor', type: 'string' },
 	],
 	headers: [],
-	hasBody: false,
 	bodyKind: 'none',
 	maxBodyBytes: 16384,
 	binaryStatuses: [],
@@ -154,7 +154,6 @@ export const uploadFile = {
 	scope: null,
 	query: [],
 	headers: [],
-	hasBody: true,
 	bodyKind: 'binary',
 	maxBodyBytes: 5242880,
 	binaryStatuses: [],
@@ -229,7 +228,6 @@ export const downloadFile = {
 	scope: null,
 	query: [],
 	headers: [],
-	hasBody: false,
 	bodyKind: 'none',
 	maxBodyBytes: 16384,
 	binaryStatuses: [200],
@@ -272,7 +270,6 @@ export const headFile = {
 	scope: null,
 	query: [],
 	headers: [],
-	hasBody: false,
 	bodyKind: 'none',
 	maxBodyBytes: 16384,
 	binaryStatuses: [],
@@ -340,7 +337,6 @@ export const deleteFile = {
 	scope: null,
 	query: [],
 	headers: [],
-	hasBody: false,
 	bodyKind: 'none',
 	maxBodyBytes: 16384,
 	binaryStatuses: [],

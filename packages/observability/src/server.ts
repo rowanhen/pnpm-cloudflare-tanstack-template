@@ -36,7 +36,7 @@ export async function reportRequest(config: ServerConfig, report: RequestReport)
 				throw new Error('Telemetry request unavailable')
 			}
 		},
-		before_send: (event) => {
+		beforeSend: (event) => {
 			if (event?.properties?.$exception_list)
 				event.properties.$exception_list = scrubExceptionContext(event.properties.$exception_list)
 			return event
@@ -57,7 +57,7 @@ export async function reportRequest(config: ServerConfig, report: RequestReport)
 	try {
 		client.capture({ distinctId: report.requestId, event: 'api.request', properties })
 		if (report.error !== undefined)
-			client.captureException(safeError(report.error), report.requestId, properties)
+			client.captureException(safeError(report.error), { distinctId: report.requestId, properties })
 		await client.shutdown(4000)
 	} catch {
 		// An analytics outage must never fail a request or leak a provider response/token.

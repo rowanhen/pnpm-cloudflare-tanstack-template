@@ -6,7 +6,7 @@ export default {
 	localTitle: 'Run locally',
 	localSteps: [
 		'Use the template to create your repository.',
-		'Install Node 26.12.0 and pnpm 10.34.7.',
+		'Install the Node version in .nvmrc and the pnpm version in package.json’s packageManager field.',
 		'Run pnpm install, then pnpm dev.',
 		'Open the marketing site on port 3000 and the dashboard on port 3001.',
 	],

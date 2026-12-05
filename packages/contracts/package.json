@@ -3,6 +3,7 @@
 	"private": true,
 	"type": "module",
 	"exports": {
+		"./key-scopes": "./src/generated/key-scopes.ts",
 		".": "./src/index.ts",
 		"./client": "./src/client.ts",
 		"./openapi.json": "./src/generated/openapi.json",
@@ -16,7 +17,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"effect": "4.1.4"
+		"effect": "4.2.0"
 	},
 	"devDependencies": {
 		"typescript": "^7.0.2"

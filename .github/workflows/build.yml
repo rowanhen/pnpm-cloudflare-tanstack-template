@@ -37,6 +37,9 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
+      - name: Check Node runtime pins agree
+        run: node -e "require('node:assert/strict').equal(process.versions.node, require('./package.json').devEngines.runtime.version, '.nvmrc and devEngines.runtime.version must match')"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 

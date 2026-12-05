@@ -8,10 +8,15 @@ describe('server telemetry', () => {
 	test('when telemetry is flushed or its provider fails, errors remain sanitized', async () => {
 		const requests: string[] = []
 		vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url: unknown, init?: RequestInit) => {
-			requests.push(
-				init?.body instanceof Uint8Array ? gunzipSync(init.body).toString() : String(init?.body),
-			)
-			return new Response('{}', { status: 200 })
+			const payload =
+				init?.body instanceof Uint8Array ? gunzipSync(init.body).toString() : String(init?.body)
+			requests.push(payload)
+			const { batch } = JSON.parse(payload)
+			return Response.json({
+				results: Object.fromEntries(
+					batch.map(({ uuid }: { uuid: string }) => [uuid, { result: 'ok' }]),
+				),
+			})
 		})
 		const report = {
 			requestId: crypto.randomUUID(),
@@ -33,10 +38,11 @@ describe('server telemetry', () => {
 		assert.match(payload, /api\/files\/:id/)
 		assert.match(payload, /"status":500/)
 		assert.match(payload, /"duration_ms":13/)
-		assert.match(payload, /"\$process_person_profile":false/)
+		assert.match(payload, /"process_person_profile":false/)
 		assert.doesNotMatch(payload, /private-name|private@example|sk_secret/)
 		const logs: string[] = []
-		vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => logs.push(inspect(args)))
+		for (const level of ['warn', 'error'] as const)
+			vi.spyOn(console, level).mockImplementation((...args: unknown[]) => logs.push(inspect(args)))
 		vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
 			throw new Error('provider secret')
 		})

@@ -62,7 +62,6 @@ export const receiveStripeWebhook = {
 	scope: null,
 	query: [],
 	headers: ['stripe-signature'],
-	hasBody: true,
 	bodyKind: 'raw',
 	maxBodyBytes: 262144,
 	binaryStatuses: [],

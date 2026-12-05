@@ -13,7 +13,7 @@ export default {
 	clone: 'Clone',
 	install: 'Install',
 	run: 'Run',
-	setupNote: 'Node 26.12.0 · pnpm 10.34.7 · No cloud account needed locally',
+	setupNote: 'Node.js · pnpm · No cloud account needed locally',
 	stack: 'TanStack Start · Drizzle · Composables / Kumo',
 	includedTitle: 'Included',
 	features: [

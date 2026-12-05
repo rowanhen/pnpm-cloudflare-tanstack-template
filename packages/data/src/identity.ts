@@ -1,3 +1,4 @@
+import { keyScopes } from '@workspace/contracts/key-scopes'
 import { sql } from 'drizzle-orm'
 import { sqliteTable, text, integer, index, check } from 'drizzle-orm/sqlite-core'
 import { id, date, bigint, created } from './columns'
@@ -83,13 +84,17 @@ export const apiKeys = sqliteTable(
 		prefix: text().notNull(),
 		created_at: created(),
 		last_used_at: text(),
-		scope: text({ enum: ['todos:read', 'summary:read'] })
-			.notNull()
-			.default('todos:read'),
+		scope: text({ enum: keyScopes }).notNull().default('todos:read'),
 	},
 	(t) => [
 		index('api_keys_user').on(t.user_id),
-		check('api_keys_scope', sql`${t.scope} IN ('todos:read','summary:read')`),
+		check(
+			'api_keys_scope',
+			sql`${t.scope} IN (${sql.join(
+				keyScopes.map((scope) => sql`${scope}`),
+				sql.raw(','),
+			)})`.inlineParams(),
+		),
 	],
 )
 

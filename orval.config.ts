@@ -8,7 +8,7 @@ async function fixSchemaFactoryImports(paths: unknown) {
 		if (typeof path !== 'string' || !path.endsWith('schemas.faker.ts')) continue
 		const source = await readFile(path, 'utf8')
 		if (source.includes("from './api.ts'")) {
-			// Orval 8.48 resolves schema factories against api.ts in tags mode, which emits api.schemas.ts.
+			// Orval resolves schema factories against api.ts in tags mode, which emits api.schemas.ts.
 			await writeFile(path, source.replaceAll("from './api.ts'", "from './api.schemas.ts'"))
 		} else if (!source.includes("from './api.schemas.ts'")) {
 			throw new Error(`Unexpected schema factory type import in ${path}`)

@@ -167,8 +167,7 @@
 						"type": "string"
 					},
 					"description": {
-						"type": "string",
-						"nullable": true
+						"type": ["string", "null"]
 					},
 					"amount": {
 						"type": "integer",
@@ -178,8 +177,7 @@
 						"type": "string"
 					},
 					"interval": {
-						"type": "string",
-						"nullable": true
+						"type": ["string", "null"]
 					}
 				},
 				"required": ["id", "name", "description", "amount", "currency", "interval"]

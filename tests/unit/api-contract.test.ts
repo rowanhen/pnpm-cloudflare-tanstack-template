@@ -249,12 +249,43 @@ export const getProduct: GetProductHandler<ApiRequest> = () => Effect.fail({stat
 		assert.equal(await read(implementation), handwritten)
 	})
 
+	test('when a scope is added to KeyScope, API-key operations can require it', async () => {
+		const directory = await fixture()
+		onTestFinished(() => rm(directory, { recursive: true, force: true }))
+		const features = resolve(directory, 'packages/contracts/openapi/features')
+		const keysPath = resolve(features, 'keys.json')
+		const keys = JSON.parse(await readFile(keysPath, 'utf8'))
+		keys.components.schemas.KeyScope.enum.push('reports:read')
+		await writeFile(keysPath, JSON.stringify(keys))
+		const meteredPath = resolve(features, 'metered.json')
+		const metered = JSON.parse(await readFile(meteredPath, 'utf8'))
+		metered.paths['/api/v1/summary'].post['x-api-key-scope'] = 'reports:read'
+		await writeFile(meteredPath, JSON.stringify(metered))
+		execFileSync('pnpm', ['exec', 'orval', '--config', 'orval.config.ts'], { cwd: directory })
+		const { keyScopes } = await import(
+			resolve(directory, 'packages/contracts/src/generated/key-scopes.ts')
+		)
+		assert.ok(keyScopes.includes('reports:read'))
+		const generated = await readFile(
+			resolve(directory, 'packages/contracts/src/generated/metered.effect.ts'),
+			'utf8',
+		)
+		assert.match(generated, /scope: 'reports:read'/)
+	})
+
 	test('when an operation exceeds the supported boundary, Effect generation rejects it', async () => {
 		const directory = await fixture()
 		onTestFinished(() => rm(directory, { recursive: true, force: true }))
 		const source = resolve(directory, 'packages/contracts/openapi/features/todos.json')
 		const original = JSON.parse(await readFile(source, 'utf8'))
 		for (const [change, error] of [
+			[
+				(operation: Record<string, unknown>) => {
+					operation.security = [{ apiKey: [] }]
+					operation['x-api-key-scope'] = 'unknown:read'
+				},
+				/declare a supported x-api-key-scope/,
+			],
 			[
 				(operation: Record<string, unknown>) => {
 					operation.security = [{ unsupported: [] }]
