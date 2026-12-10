@@ -17,7 +17,7 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"effect": "4.2.0"
+		"effect": "4.2.1"
 	},
 	"devDependencies": {
 		"typescript": "^7.0.2"

@@ -24,7 +24,7 @@
 		"@workspace/shared": "workspace:*",
 		"better-auth": "^1.7.29",
 		"drizzle-orm": "0.45.4",
-		"effect": "4.2.0",
+		"effect": "4.2.1",
 		"hono": "4.13.23",
 		"stripe": "^23.2.0",
 		"zod": "4.6.7"
