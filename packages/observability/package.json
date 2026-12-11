@@ -12,8 +12,8 @@
 	},
 	"dependencies": {
 		"@opentelemetry/api": "1.10.0",
-		"posthog-js": "1.457.11",
-		"posthog-node": "6.7.0"
+		"posthog-js": "1.457.14",
+		"posthog-node": "6.8.2"
 	},
 	"devDependencies": {
 		"typescript": "^7.0.2"

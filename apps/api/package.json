@@ -11,21 +11,21 @@
 		"deploy": "wrangler deploy"
 	},
 	"devDependencies": {
-		"@cloudflare/workers-types": "^5.20261203.1",
+		"@cloudflare/workers-types": "^5.20261207.1",
 		"typescript": "^7.0.2",
-		"wrangler": "^4.171.0"
+		"wrangler": "^4.171.1"
 	},
 	"dependencies": {
-		"@better-auth/mcp": "1.7.29",
+		"@better-auth/mcp": "1.7.30",
 		"@modelcontextprotocol/server": "2.4.0",
 		"@workspace/contracts": "workspace:*",
 		"@workspace/data": "workspace:*",
 		"@workspace/observability": "workspace:*",
 		"@workspace/shared": "workspace:*",
-		"better-auth": "^1.7.29",
+		"better-auth": "^1.7.30",
 		"drizzle-orm": "0.45.4",
-		"effect": "4.2.0",
-		"hono": "4.13.23",
+		"effect": "4.2.1",
+		"hono": "5.0.0",
 		"stripe": "^23.2.0",
 		"zod": "4.6.7"
 	}
