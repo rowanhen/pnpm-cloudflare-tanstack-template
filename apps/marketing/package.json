@@ -13,16 +13,16 @@
 	},
 	"dependencies": {
 		"@leitware/composables": "6.0.2",
-		"@tanstack/react-query": "^5.108.5",
-		"@tanstack/react-router": "^1.170.46",
-		"@tanstack/react-router-ssr-query": "1.167.3",
-		"@tanstack/react-start": "^1.170.0",
+		"@tanstack/react-query": "^5.108.10",
+		"@tanstack/react-router": "^1.172.1",
+		"@tanstack/react-router-ssr-query": "1.167.4",
+		"@tanstack/react-start": "^1.170.3",
 		"@workspace/contracts": "workspace:*",
 		"@workspace/observability": "workspace:*",
 		"@workspace/shared": "workspace:*",
-		"effect": "4.2.0",
+		"effect": "4.2.2",
 		"negotiator": "^1.1.0",
-		"nitro": "3.0.261103-rc",
+		"nitro": "3.0.26122300",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"zod": "4.6.7"
@@ -31,11 +31,11 @@
 		"@faker-js/faker": "^10.6.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/negotiator": "^0.6.5",
-		"@types/node": "^26.6.11",
-		"@types/react": "^19.3.3",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
-		"@vitejs/plugin-react": "^6.3.1",
-		"typescript": "^7.0.2",
-		"vite": "^8.4.1"
+		"@vitejs/plugin-react": "^6.4.0",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6"
 	}
 }
